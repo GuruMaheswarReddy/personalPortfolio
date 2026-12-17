@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Mail, Github, Linkedin, Menu, X,
-  Code2, ShoppingBag, Globe, Database, Rocket, Briefcase
+  Code2, ShoppingBag, Globe, Database, Rocket, Briefcase, Trophy
 } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -153,7 +153,9 @@ const App: React.FC = () => {
                 Professional Experience
               </h2>
               <p className="text-neutral-500 mt-2 max-w-2xl">
-                My professional journey as a Web Developer, from April 2024 to the present.
+                My professional journey as a Web Developer from April 2024 to the present —
+                spanning Shopify development, ERP and business web applications,
+                and production deployment.
               </p>
             </RevealOnScroll>
 
@@ -179,6 +181,16 @@ const App: React.FC = () => {
                         </li>
                       ))}
                     </ul>
+
+                    {job.companyAchievement && (
+                      <div className="mt-5 flex items-start gap-3 border border-emerald-500/30 bg-emerald-500/5 px-4 py-3">
+                        <Trophy className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                        <p className="text-sm text-neutral-300">
+                          <span className="font-semibold text-emerald-400">Company achievement: </span>
+                          {job.companyAchievement}
+                        </p>
+                      </div>
+                    )}
 
                     <div className="flex flex-wrap gap-2 mt-5">
                       {job.stack.map((tech) => (

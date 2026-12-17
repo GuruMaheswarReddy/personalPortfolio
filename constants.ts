@@ -1,4 +1,4 @@
-﻿
+
 import { Project, Job, TechCategory, EducationItem, Publication, Service } from './types';
 
 export const SOCIAL_LINKS = {
@@ -129,7 +129,7 @@ export const PUBLICATIONS: Publication[] = [
     title: "Survey of Regression-Driven Stock-Market-Price-Predictors",
     publisher: "International Journal of Scientific Research in Science, Engineering and Technology",
     date: "JUN 17, 2022",
-    description: "The Stock market price prediction is a sophisticated task intrinsically involving the companyâ€™s earnings, the market competition, demand, and stability apart from the extrinsic parameters. Thus, multiple algorithms have been written to predict the non-linear and fluctuating Stock price sensitized by the market emotions. Different algorithms have different principles and varying degrees of accuracy.",
+    description: "The Stock market price prediction is a sophisticated task intrinsically involving the company’s earnings, the market competition, demand, and stability apart from the extrinsic parameters. Thus, multiple algorithms have been written to predict the non-linear and fluctuating Stock price sensitized by the market emotions. Different algorithms have different principles and varying degrees of accuracy.",
     link: "https://ijsrset.com/IJSRSET22991540"
   }
 ];
@@ -138,29 +138,35 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'Web Developer',
     company: 'The Website Makers',
-    period: 'April 2025 â€“ Present',
+    period: 'April 2025 – Present',
     description: [
-      'Developing professional business websites and e-commerce websites for clients.',
-      'Shopify store development and custom theme development using Liquid, HTML, CSS and JavaScript.',
-      'Creating custom Shopify sections and improving storefront functionality.',
-      'WordPress website development and customization.',
-      'Building responsive websites with modern UI/UX.',
-      'Building custom web applications and business management systems with Node.js, MySQL and database integrations.',
-      'Integrating payment gateways, shipping services and third-party APIs.',
-      'Managing website hosting, domain configuration and DNS.',
-      'Deploying applications using Hostinger, Vercel and GitHub.',
-      'Maintaining existing websites, debugging issues and optimizing performance.'
+      'Developing professional business websites and custom web applications.',
+      'Building and customizing Shopify e-commerce stores.',
+      'Developing custom Shopify sections, Liquid templates and storefront functionality.',
+      'Developing ERP systems, CRM systems and business management applications.',
+      'Working on School ERP, LMS, Payroll and other business web applications.',
+      'Developing backend functionality using Node.js, Express.js and MySQL.',
+      'Database design, configuration and integration.',
+      'REST API development and third-party API integrations.',
+      'Payment gateway and shipping integration.',
+      'Deploying websites and web applications to production servers.',
+      'Managing Hostinger hosting, Node.js applications, domains and DNS configurations.',
+      'Managing GitHub repositories, code updates and deployment workflows.',
+      'Deploying applications through Hostinger and Vercel.',
+      'Troubleshooting production issues, server errors, database connection issues and deployment failures.',
+      'Maintaining and optimizing live websites and applications.'
     ],
     stack: [
       'Shopify',
       'Liquid',
-      'WordPress',
-      'Node.js',
-      'MySQL',
-      'JavaScript',
       'HTML5',
       'CSS3',
-      'Git',
+      'JavaScript',
+      'Node.js',
+      'Express.js',
+      'MySQL',
+      'REST APIs',
+      'GitHub',
       'Hostinger',
       'Vercel'
     ]
@@ -168,24 +174,30 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'Web Developer',
     company: 'Arshith Fresh India Pvt. Ltd.',
-    period: 'April 2024 â€“ April 2025',
+    period: 'April 2024 – April 2025',
     description: [
-      'Developed and maintained a production e-commerce website using HTML5, CSS3, JavaScript and Shopify, with a focus on responsive UI/UX.',
-      'Customized Shopify themes and implemented product listings, promotional banners and seasonal campaigns to support business and marketing goals.',
-      'Built interactive UI components such as sliders, dropdowns, product filters and animated sections to enhance user engagement and navigation.',
-      'Integrated JavaScript-based form validations and dynamic user interactions to improve data accuracy and overall user experience.',
-      'Managed website hosting, deployment, and domain configuration.',
-      'Maintained clean, version-controlled codebases using Git.'
+      'Primarily focused on Shopify and e-commerce website development.',
+      'Shopify store development and configuration.',
+      'Shopify theme customization.',
+      'Shopify Liquid, HTML, CSS and JavaScript development.',
+      'Creating custom storefront sections and layouts.',
+      'Product, collection and category management.',
+      'Responsive e-commerce website development.',
+      'Shopify app and third-party integrations.',
+      'Improving storefront UI/UX and shopping experiences.',
+      'Website maintenance and troubleshooting.',
+      'Supporting e-commerce website launches and deployments.'
     ],
     stack: [
+      'Shopify',
+      'Liquid',
       'HTML5',
       'CSS3',
       'JavaScript',
-      'Shopify',
-      'Shopify Liquid',
-      'UI/UX',
+      'Responsive Design',
       'Git'
-    ]
+    ],
+    companyAchievement: 'Arshith Fresh India Pvt. Ltd. has completed 200+ deployments.'
   }
 ];
 

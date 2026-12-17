@@ -17,6 +17,7 @@ export interface Job {
   period: string;
   description: string[];
   stack: string[];
+  companyAchievement?: string;
 }
 
 export interface EducationItem {
