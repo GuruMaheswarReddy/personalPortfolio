@@ -9,57 +9,50 @@ export const SOCIAL_LINKS = {
 
 export const TECH_STACK: TechCategory[] = [
   {
-    category: "Frontend Development",
+    category: "Frontend",
     skills: [
       "HTML5",
       "CSS3",
       "JavaScript",
       "React.js",
-      "Responsive Web Design"
+      "TypeScript",
+      "Next.js"
     ]
   },
   {
-    category: "Backend & Databases",
+    category: "Backend",
     skills: [
       "Node.js",
       "Express.js",
-      "REST APIs",
+      "REST APIs"
+    ]
+  },
+  {
+    category: "Database",
+    skills: [
       "MySQL",
       "MariaDB"
     ]
   },
   {
-    category: "Shopify & WordPress",
+    category: "E-commerce & CMS",
     skills: [
-      "Shopify Store Development",
-      "Shopify Liquid",
-      "Theme Customization",
-      "Custom Sections",
-      "Shopify App Integrations",
-      "WordPress Customization"
+      "Shopify",
+      "Liquid",
+      "WordPress"
     ]
   },
   {
-    category: "ERP & Business Applications",
+    category: "Infrastructure & Deployment",
     skills: [
-      "School ERP",
-      "CRM Systems",
-      "Payroll Systems",
-      "LMS Development",
-      "Business Management Systems"
-    ]
-  },
-  {
-    category: "DevOps, Hosting & Deployment",
-    skills: [
-      "VPS Management",
-      "Ubuntu Linux",
       "Hostinger",
       "Coolify",
+      "Ubuntu Linux",
+      "VPS",
       "Vercel",
       "Cloudflare",
-      "Domains, DNS & SSL",
-      "Git & GitHub"
+      "Git",
+      "GitHub"
     ]
   }
 ];
@@ -197,7 +190,7 @@ export const EXPERIENCE: Job[] = [
           'Configuring VPS and cloud infrastructure.',
           'Managing production servers using Hostinger, Coolify and Ubuntu Linux.',
           'Configuring domains, DNS records, SSL certificates and Cloudflare.',
-          'Managing GitHub repositories and deployment workflows.',
+          'Managing GitHub repositories, CI/CD and deployment workflows.',
           'Deploying applications using Vercel and Coolify.',
           'Monitoring server resources and application performance.',
           'Troubleshooting deployment failures, server errors and database connectivity issues.'
@@ -301,6 +294,7 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce',
     contribution: 'Shopify store development and theme customization as part of professional project work at The Website Makers.',
     link: 'https://woodaraindia.com',
+    image: '/projects/woodara.jpg',
     status: 'LIVE'
   },
   {
@@ -311,6 +305,7 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce',
     contribution: 'Shopify store development and customization delivered as part of professional client work.',
     link: 'https://ariiston.com',
+    image: '/projects/ariiston.jpg',
     status: 'LIVE'
   },
   {
@@ -331,6 +326,7 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce',
     contribution: 'Shopify e-commerce development work delivered as part of professional client project experience.',
     link: 'https://www.twamev.com',
+    image: '/projects/twamev.jpg',
     status: 'LIVE'
   },
   {
@@ -341,6 +337,7 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce',
     contribution: 'Website development and customization delivered as part of professional project work.',
     link: 'https://vellankifoods.com',
+    image: '/projects/vellankifoods.jpg',
     status: 'LIVE'
   },
   {
@@ -351,6 +348,7 @@ export const PROJECTS: Project[] = [
     category: 'E-commerce',
     contribution: 'Development and maintenance during my tenure as Web Developer at Arshith Fresh India Pvt. Ltd.',
     link: 'https://arshithfresh.com',
+    image: '/projects/arshithfresh.jpg',
     status: 'LIVE'
   },
   {
@@ -360,8 +358,6 @@ export const PROJECTS: Project[] = [
     tech: ['Shopify Liquid', 'JavaScript', 'HTML5', 'CSS3', 'Responsive Design'],
     category: 'E-commerce',
     contribution: 'Shopify theme customization and storefront development as professional development work.',
-    link: 'https://isufashion.com',
-    status: 'LIVE'
   },
   {
     id: 'P08',
@@ -387,6 +383,7 @@ export const PROJECTS: Project[] = [
     category: 'Web Application',
     contribution: 'Web application development as part of professional project work at The Website Makers.',
     link: 'https://www.eduglobalinnovations.com',
+    image: '/projects/eduglobal.jpg',
     status: 'LIVE'
   },
   {
@@ -405,6 +402,7 @@ export const PROJECTS: Project[] = [
     category: 'Web Application',
     contribution: 'Website and web application development as professional project work at The Website Makers.',
     link: 'https://onetaxpayroll.com',
+    image: '/projects/onetaxpayroll.jpg',
     status: 'LIVE'
   },
   {

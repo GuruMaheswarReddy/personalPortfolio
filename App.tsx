@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Mail, Github, Linkedin, Menu, X,
-  Code2, ShoppingBag, Database, Rocket, Briefcase, AppWindow
+  Code2, ShoppingBag, Database, Rocket, Briefcase, Server
 } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -14,7 +14,7 @@ import Publications from './components/Publications';
 import RevealOnScroll from './components/RevealOnScroll';
 import { PROJECTS, EXPERIENCE, TECH_STACK, SOCIAL_LINKS } from './constants';
 
-const skillIcons = [Code2, Database, ShoppingBag, AppWindow, Rocket];
+const skillIcons = [Code2, Server, Database, ShoppingBag, Rocket];
 const projectFilters = ['All Work', 'E-commerce', 'Web Application'] as const;
 
 const App: React.FC = () => {

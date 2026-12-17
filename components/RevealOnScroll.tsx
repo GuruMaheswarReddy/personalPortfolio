@@ -31,7 +31,11 @@ const RevealOnScroll: React.FC<RevealProps> = ({ children, className = "", delay
 
     if (ref.current) observer.observe(ref.current);
 
+    // Safety fallback: never leave content hidden if the observer misses it.
+    const fallback = setTimeout(() => setIsVisible(true), 1600);
+
     return () => {
+      clearTimeout(fallback);
       if (ref.current) observer.unobserve(ref.current);
     };
   }, []);

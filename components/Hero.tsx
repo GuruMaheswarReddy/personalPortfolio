@@ -33,14 +33,11 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </span>
           </p>
 
-          <p className="mt-6 text-base md:text-lg text-neutral-400 leading-relaxed max-w-2xl">
-            I am a Full Stack Developer with 2+ years of professional experience in
-            building web applications, developing e-commerce platforms, deploying
-            production websites and managing server infrastructure. My experience
-            includes developing ERP, CRM, Payroll and LMS applications, working with
-            modern JavaScript technologies, managing databases, integrating REST APIs
-            and handling VPS and cloud deployments. I have also been involved in 200+
-            production website and application deployments at The Website Makers.
+          <p className="mt-6 text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+            I build modern web applications, scalable business solutions and
+            e-commerce experiences. My expertise includes full-stack development,
+            ERP systems, Shopify development, server infrastructure and production
+            deployments.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
@@ -48,7 +45,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('projects')}
               className="group bg-white text-black px-6 py-3.5 font-semibold text-sm tracking-wide hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
             >
-              View My Work
+              View Projects
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
             <button

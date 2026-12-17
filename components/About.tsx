@@ -11,7 +11,7 @@ const About: React.FC = () => {
       <RevealOnScroll>
         <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">About Me</h2>
         <p className="text-neutral-500 mt-2 max-w-2xl">
-          Web Developer building e-commerce stores, business websites and web applications.
+          Full Stack Developer building web applications, e-commerce platforms and production infrastructure.
         </p>
       </RevealOnScroll>
 
