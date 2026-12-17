@@ -6,9 +6,11 @@ import { EDUCATION } from '../constants';
 const Education: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex items-center gap-4 mb-8">
-        <GraduationCap className="w-6 h-6 md:w-8 md:h-8 text-white" />
-        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">ACADEMIC_DATABANKS</h2>
+      <div className="mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight flex items-center gap-3">
+          <GraduationCap className="w-7 h-7 text-emerald-500" />
+          Education
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 gap-6">

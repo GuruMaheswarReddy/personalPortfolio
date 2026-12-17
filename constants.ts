@@ -1,5 +1,5 @@
-
-import { Project, Job, SkillData, TechCategory, EducationItem, Publication } from './types';
+﻿
+import { Project, Job, TechCategory, EducationItem, Publication, Service } from './types';
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/GuruMaheswarReddy",
@@ -7,58 +7,68 @@ export const SOCIAL_LINKS = {
   email: "gurumahesh478@gmail.com"
 };
 
-
 export const TECH_STACK: TechCategory[] = [
   {
-    category: "FRONTEND DEVELOPMENT",
+    category: "Frontend Development",
     skills: [
       "HTML5",
       "CSS3",
       "JavaScript",
-      "React",
-      "TypeScript",
-      "Bootstrap",
-      "Tailwind CSS"
+      "Responsive Web Design",
+      "Bootstrap"
     ]
   },
   {
-    category: "SHOPIFY & E-COMMERCE",
+    category: "Shopify Development",
     skills: [
-      "Shopify",
-      "Shopify Theme Development",
-      "Liquid",
-      "App Integration",
-      "Payment Gateway Integration"
+      "Shopify Store Development",
+      "Shopify Liquid",
+      "Theme Customization",
+      "Custom Sections",
+      "Shopify Store Management",
+      "Shopify App Integrations"
     ]
   },
   {
-    category: "BACKEND & APIs",
+    category: "CMS Development",
     skills: [
-      "Java",
-      "REST API",
-      "SQL"
+      "WordPress",
+      "Theme Customization",
+      "Plugin Integration"
     ]
   },
   {
-    category: "TOOLS & DEPLOYMENT",
+    category: "Backend & Database",
     skills: [
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "MariaDB",
+      "REST API Integration"
+    ]
+  },
+  {
+    category: "Tools & Deployment",
+    skills: [
+      "Git",
       "GitHub",
-      "Postman",
+      "VS Code",
+      "Hostinger",
       "Vercel",
-      "GoDaddy"
+      "Domain & DNS Configuration"
     ]
   }
 ];
 
 export const ABOUT = {
-  intro: "Welcome! I'm Guru Maheswar Reddy, a passionate Software Developer with 1+ year of hands-on experience in building and maintaining modern web applications. I focus on frontend development and Shopify-based solutions, creating responsive, user-friendly, and scalable web interfaces. With practical experience in UI design, Shopify theme customization, backend integration, and application deployment using GoDaddy hosting, I enjoy turning business requirements into reliable and impactful digital solutions."
-,
+  intro: "I am a Web Developer passionate about building modern, responsive websites, powerful e-commerce experiences, and business web applications. I specialize in Shopify development, WordPress, custom website development, and web application deployment. I enjoy transforming business requirements into functional, user-friendly digital solutions.",
+  intro2: "Since April 2024, I have worked professionally as a Web Developer â€” first at Arshith Fresh India Pvt. Ltd. and currently at The Website Makers. My day-to-day work covers business websites and e-commerce stores, custom Shopify themes and sections, WordPress development, business management systems built with Node.js and MySQL, and the full deployment cycle of hosting, domains, DNS and third-party integrations including payment gateways and shipping services.",
   bullets: [
-    { title: "AI Enthusiast", desc: "Focused on shaping smarter algorithms and predictive models." },
-    { title: "Software Architect", desc: "Designing modern, scalable backend systems for production." },
-    { title: "Tech Visionary", desc: "Committed to ethical and sustainable AI development." }
+    { title: "Shopify Development", desc: "Store development, custom Liquid themes and sections, app integrations and ongoing store management." },
+    { title: "Web Applications", desc: "Custom business websites and management systems using Node.js, MySQL and REST API integrations." },
+    { title: "Deployment & Maintenance", desc: "Hosting, domain and DNS configuration, deployment on Hostinger, Vercel and GitHub, plus debugging and performance optimisation." }
   ],
-  funFact: "Artificial Intelligence is like a painter with infinite brushes—every stroke creates something new and revolutionary."
+  funFact: "I enjoy transforming business requirements into functional, user-friendly digital solutions."
 };
 
 export const EDUCATION: EducationItem[] = [
@@ -119,67 +129,53 @@ export const PUBLICATIONS: Publication[] = [
     title: "Survey of Regression-Driven Stock-Market-Price-Predictors",
     publisher: "International Journal of Scientific Research in Science, Engineering and Technology",
     date: "JUN 17, 2022",
-    description: "The Stock market price prediction is a sophisticated task intrinsically involving the company’s earnings, the market competition, demand, and stability apart from the extrinsic parameters. Thus, multiple algorithms have been written to predict the non-linear and fluctuating Stock price sensitized by the market emotions. Different algorithms have different principles and varying degrees of accuracy.",
+    description: "The Stock market price prediction is a sophisticated task intrinsically involving the companyâ€™s earnings, the market competition, demand, and stability apart from the extrinsic parameters. Thus, multiple algorithms have been written to predict the non-linear and fluctuating Stock price sensitized by the market emotions. Different algorithms have different principles and varying degrees of accuracy.",
     link: "https://ijsrset.com/IJSRSET22991540"
-  }
-];
-
-export const PROJECTS: Project[] = [
-  {
-    id: 'WEB_001',
-    title: 'ArshithFresh.com – E-Commerce Website',
-    description:
-      'Developed and maintained a responsive e-commerce website using HTML5, CSS3, JavaScript, and Shopify. Implemented UI/UX improvements, product filters, promotional banners, form validations, and performance optimizations to enhance user engagement and conversion.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Shopify', 'Git', 'UI/UX'],
-    metrics: [
-      { label: 'Platform', value: 'E-Commerce' },
-      { label: 'Focus', value: 'Frontend' }
-    ],
-    status: 'LIVE',
-    link: 'https://arshithfresh.com'
-  },
-
-  {
-    id: 'JAVA_001',
-    title: 'Employee Management System',
-    description:
-      'Built a backend application using Java and Spring Boot with RESTful architecture. Implemented CRUD operations, database integration, and SQL queries to manage employee data efficiently.',
-    tech: ['Java', 'Spring Boot', 'REST API', 'SQL', 'JDBC'],
-    metrics: [
-      { label: 'Architecture', value: 'Backend' },
-      { label: 'Stack', value: 'Java' }
-    ],
-    status: 'COMPLETED',
-    link: '#'
-  },
-
-  {
-    id: 'WEB_004',
-    title: 'ISU Fashion – Shopify Store',
-    description:
-      'Designed and customized a Shopify e-commerce store using Shopify Liquid, JavaScript, and HTML/CSS. Implemented responsive design, dynamic product sliders, advanced product filtering, and optimized navigation for improved performance and user experience.',
-    tech: ['Shopify Liquid', 'JavaScript', 'HTML', 'CSS', 'Responsive Design'],
-    metrics: [
-      { label: 'Platform', value: 'Shopify' },
-      { label: 'Domain', value: 'Fashion E-Commerce' }
-    ],
-    status: 'LIVE',
-    link: 'https://isufashion.com/'
   }
 ];
 
 export const EXPERIENCE: Job[] = [
   {
-    role: 'Software Developer',
-    company: 'Arshith Fresh India Pvt Ltd',
-    period: 'APR 2025 - PRESENT',
+    role: 'Web Developer',
+    company: 'The Website Makers',
+    period: 'April 2025 â€“ Present',
     description: [
-      'Designed, developed, and maintained a production e-commerce website using HTML5, CSS3, JavaScript, and Shopify with a strong focus on responsive UI/UX.',
-      'Customized Shopify themes, implemented product listings, promotional banners, and seasonal campaigns to support business and marketing goals.',
-      'Built interactive UI components such as sliders, dropdowns, product filters, and animated sections to enhance user engagement and navigation.',
+      'Developing professional business websites and e-commerce websites for clients.',
+      'Shopify store development and custom theme development using Liquid, HTML, CSS and JavaScript.',
+      'Creating custom Shopify sections and improving storefront functionality.',
+      'WordPress website development and customization.',
+      'Building responsive websites with modern UI/UX.',
+      'Building custom web applications and business management systems with Node.js, MySQL and database integrations.',
+      'Integrating payment gateways, shipping services and third-party APIs.',
+      'Managing website hosting, domain configuration and DNS.',
+      'Deploying applications using Hostinger, Vercel and GitHub.',
+      'Maintaining existing websites, debugging issues and optimizing performance.'
+    ],
+    stack: [
+      'Shopify',
+      'Liquid',
+      'WordPress',
+      'Node.js',
+      'MySQL',
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Git',
+      'Hostinger',
+      'Vercel'
+    ]
+  },
+  {
+    role: 'Web Developer',
+    company: 'Arshith Fresh India Pvt. Ltd.',
+    period: 'April 2024 â€“ April 2025',
+    description: [
+      'Developed and maintained a production e-commerce website using HTML5, CSS3, JavaScript and Shopify, with a focus on responsive UI/UX.',
+      'Customized Shopify themes and implemented product listings, promotional banners and seasonal campaigns to support business and marketing goals.',
+      'Built interactive UI components such as sliders, dropdowns, product filters and animated sections to enhance user engagement and navigation.',
       'Integrated JavaScript-based form validations and dynamic user interactions to improve data accuracy and overall user experience.',
-      'Managed website hosting, deployment, and domain configuration using GoDaddy.',
-      'Maintained clean, version-controlled codebases using Git and collaborated with cross-functional teams for timely releases.'
+      'Managed website hosting, deployment, and domain configuration.',
+      'Maintained clean, version-controlled codebases using Git.'
     ],
     stack: [
       'HTML5',
@@ -188,56 +184,175 @@ export const EXPERIENCE: Job[] = [
       'Shopify',
       'Shopify Liquid',
       'UI/UX',
-      'Git',
-      'GoDaddy'
-    ]
-  },
-
-  {
-    role: 'Frontend Developer Intern',
-    company: 'Suntech Solutions',
-    period: 'DEC 2024 - FEB 2025',
-    description: [
-      'Worked on the development and maintenance of an e-commerce website, focusing on frontend development and UI enhancements.',
-      'Implemented new website features and UI updates based on client and business requirements.',
-      'Created reusable UI components and optimized CSS structures for better maintainability.',
-      'Assisted in debugging, performance optimization, and deployment of website updates.'
-    ],
-    stack: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'Shopify',
       'Git'
-    ]
-  },
-
-  {
-    role: 'Java Full Stack Intern',
-    company: 'JSpiders',
-    period: 'APR 2024 - JUN 2024',
-    description: [
-      'Worked on real-time Java-based projects with a focus on backend development using Spring Boot.',
-      'Implemented CRUD operations, RESTful APIs, and SQL queries for database-driven applications.',
-      'Gained hands-on experience with Core Java, OOPS, JDBC, Servlets, JSP, Spring MVC, and SQL.',
-      'Developed a backend-focused Employee Management System as part of practical training.'
-    ],
-    stack: [
-      'Java',
-      'Spring Boot',
-      'Spring MVC',
-      'SQL',
-      'JDBC',
-      'REST API'
     ]
   }
 ];
 
-export const SKILL_DATA: SkillData[] = [
-  { subject: 'Frontend Development (HTML/CSS/JS/React.JS)', A: 140, fullMark: 150 },
-  { subject: 'Shopify & Theme Development', A: 145, fullMark: 150 },
-  { subject: 'UI/UX & Responsive Design', A: 135, fullMark: 150 },
-  { subject: 'Java & Spring Boot', A: 120, fullMark: 150 },
-  { subject: 'REST APIs & SQL', A: 125, fullMark: 150 },
-  { subject: 'Version Control & Deployment', A: 130, fullMark: 150 }
+export const SERVICES: Service[] = [
+  {
+    title: 'Shopify Development',
+    description: 'Shopify store development, custom Liquid theme development, custom sections, theme customization and app integrations for e-commerce businesses.'
+  },
+  {
+    title: 'WordPress Development',
+    description: 'WordPress website development and customization, including theme customization and plugin integration for business websites.'
+  },
+  {
+    title: 'Custom Website Development',
+    description: 'Professional, responsive business websites built with HTML5, CSS3 and JavaScript with modern UI/UX and clean, maintainable code.'
+  },
+  {
+    title: 'Web Applications & Business Systems',
+    description: 'Custom web applications and business management systems built with Node.js, Express.js and MySQL, with REST API and database integrations.'
+  },
+  {
+    title: 'Deployment, Hosting & DNS',
+    description: 'Application deployment on Hostinger, Vercel and GitHub, along with website hosting management, domain configuration and DNS setup.'
+  },
+  {
+    title: 'Maintenance & Optimisation',
+    description: 'Ongoing website maintenance, debugging, performance optimisation and third-party integrations including payment gateways and shipping services.'
+  }
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'P01',
+    title: 'Woodara Furniture & Decor',
+    description: 'Shopify e-commerce store for furniture and home decor, with room-wise product collections for living room, bedroom, dining and office ranges.',
+    tech: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
+    category: 'E-commerce',
+    contribution: 'Shopify store development and theme customization as part of professional project work at The Website Makers.',
+    link: 'https://woodaraindia.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P02',
+    title: 'Ariiston',
+    description: 'Online apparel store for men\u2019s clothing, built on Shopify with product collections, sizing and pan-India delivery options.',
+    tech: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
+    category: 'E-commerce',
+    contribution: 'Shopify store development and customization delivered as part of professional client work.',
+    link: 'https://ariiston.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P03',
+    title: 'Suti Sancha',
+    description: 'Shopify storefront for a handloom and cotton saree label, presenting its catalogue through a themed Shopify storefront.',
+    tech: ['Shopify', 'Liquid', 'Theme Customization'],
+    category: 'E-commerce',
+    contribution: 'Shopify storefront development and theme customization as professional development work.',
+    link: 'https://sutisancha.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P04',
+    title: 'Twamev',
+    description: 'Online store for a luxury men\u2019s occasion-wear label offering sherwanis, kurta sets and Indo-western collections.',
+    tech: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript'],
+    category: 'E-commerce',
+    contribution: 'Shopify e-commerce development work delivered as part of professional client project experience.',
+    link: 'https://www.twamev.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P05',
+    title: 'Vellanki Foods',
+    description: 'Online storefront for a Hyderabad-based sweets, snacks and pickles retailer, presenting traditional products for online ordering.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    category: 'E-commerce',
+    contribution: 'Website development and customization delivered as part of professional project work.',
+    link: 'https://vellankifoods.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P06',
+    title: 'ArshithFresh.com \u2013 E-Commerce Website',
+    description: 'Responsive e-commerce website developed and maintained with HTML5, CSS3, JavaScript and Shopify, including UI/UX improvements, product filters, promotional banners and form validations.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Shopify'],
+    category: 'E-commerce',
+    contribution: 'Development and maintenance during my tenure as Web Developer at Arshith Fresh India Pvt. Ltd.',
+    link: 'https://arshithfresh.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P07',
+    title: 'ISU Fashion \u2013 Shopify Store',
+    description: 'Shopify fashion e-commerce store customized with Liquid, JavaScript and HTML/CSS, with responsive design, product sliders, filtering and optimized navigation.',
+    tech: ['Shopify Liquid', 'JavaScript', 'HTML5', 'CSS3', 'Responsive Design'],
+    category: 'E-commerce',
+    contribution: 'Shopify theme customization and storefront development as professional development work.',
+    link: 'https://isufashion.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P08',
+    title: 'C-Tech Electronics',
+    description: 'E-commerce website development work for an electronics business, delivered as part of professional web development responsibilities.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    category: 'E-commerce',
+    contribution: 'Website development and maintenance as part of professional project work at The Website Makers.'
+  },
+  {
+    id: 'P09',
+    title: 'Mamayya Ruchulu \u2013 Pickles E-commerce',
+    description: 'E-commerce website development for a traditional pickles business, presenting products through a responsive online storefront.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    category: 'E-commerce',
+    contribution: 'Website development and customization delivered as part of professional e-commerce project work.'
+  },
+  {
+    id: 'P10',
+    title: 'School ERP \u2013 EduGlobal Innovations',
+    description: 'School ERP web application work for an education solutions provider partnering with schools across India.',
+    tech: ['JavaScript', 'Node.js', 'MySQL', 'REST API Integration'],
+    category: 'Web Application',
+    contribution: 'Web application development as part of professional project work at The Website Makers.',
+    link: 'https://www.eduglobalinnovations.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P11',
+    title: 'Learnvix LMS',
+    description: 'Learning management system (LMS) web application work focused on course delivery and student access.',
+    tech: ['JavaScript', 'Node.js', 'MySQL', 'Responsive Design'],
+    category: 'Web Application',
+    contribution: 'Web application development delivered as part of professional project work.'
+  },
+  {
+    id: 'P12',
+    title: 'One Tax Payroll',
+    description: 'Business website and compliance platform for a CA-led payroll, invoicing and tax compliance services provider.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    category: 'Web Application',
+    contribution: 'Website and web application development as professional project work at The Website Makers.',
+    link: 'https://onetaxpayroll.com',
+    status: 'LIVE'
+  },
+  {
+    id: 'P13',
+    title: 'Industrial Solutions',
+    description: 'Business website development for an industrial solutions company, delivered as part of professional client project work.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
+    category: 'Web Application',
+    contribution: 'Website development and deployment as part of professional project work at The Website Makers.'
+  },
+  {
+    id: 'P14',
+    title: 'OnMyAssist',
+    description: 'Business web platform development work delivered as part of professional client project experience.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    category: 'Web Application',
+    contribution: 'Web application development and maintenance as part of professional project work.'
+  },
+  {
+    id: 'P15',
+    title: 'XPORTE',
+    description: 'Business web application development work delivered as part of professional client project experience.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    category: 'Web Application',
+    contribution: 'Website and web application development as part of professional project work at The Website Makers.'
+  }
 ];

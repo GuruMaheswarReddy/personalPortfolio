@@ -6,9 +6,14 @@ import { PUBLICATIONS } from '../constants';
 const Publications: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex items-center gap-4 mb-8">
-        <FileText className="w-6 h-6 md:w-8 md:h-8 text-white" />
-        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">RESEARCH_ARCHIVE</h2>
+      <div className="mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight flex items-center gap-3">
+          <FileText className="w-7 h-7 text-emerald-500" />
+          Research &amp; Publications
+        </h2>
+        <p className="text-neutral-500 mt-2 max-w-2xl">
+          Academic publications from my engineering studies, published with Springer, IEEE and IJSRSET.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -48,7 +53,7 @@ const Publications: React.FC = () => {
             <div className="mt-4 flex justify-end items-center">
                {pub.link ? (
                  <span className="text-[10px] font-mono text-green-500 flex items-center gap-1.5 group-hover:underline">
-                    ACCESS_DOCUMENT <ExternalLink className="w-3 h-3" />
+                    View publication <ExternalLink className="w-3 h-3" />
                  </span>
                ) : (
                  <span className="text-[10px] font-mono text-neutral-600 group-hover:text-green-500 transition-colors">

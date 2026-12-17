@@ -1,110 +1,96 @@
-
 import React from 'react';
-import { User, Terminal, Cpu, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, ShoppingBag, AppWindow, Rocket } from 'lucide-react';
 import { ABOUT, SOCIAL_LINKS } from '../constants';
 import RevealOnScroll from './RevealOnScroll';
 
+const focusIcons = [ShoppingBag, AppWindow, Rocket];
+
 const About: React.FC = () => {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <RevealOnScroll>
-        <div className="flex items-center gap-3 mb-8">
-          <User className="w-6 h-6 text-white" />
-          <h2 className="text-2xl font-bold text-white tracking-tight">ABOUT_PROFILE</h2>
-        </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">About Me</h2>
+        <p className="text-neutral-500 mt-2 max-w-2xl">
+          Web Developer building e-commerce stores, business websites and web applications.
+        </p>
       </RevealOnScroll>
 
-      <div className="flex flex-col md:flex-row gap-8 items-start">
-        {/* Image Column - Compact & Fixed Height */}
-        <div className="w-full md:w-64 flex-shrink-0 relative group mx-auto md:mx-0">
-          <RevealOnScroll delay={200}>
-            {/* Glitch/Glow Effect Container */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-neutral-800 rounded-sm blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
-
-            <div className="relative h-64 w-full md:w-64 bg-black border border-neutral-800 overflow-hidden group-hover:scale-[1.02] transition-transform duration-500">
-              {/* Corner Accents */}
-              <div className="absolute top-0 left-0 w-3 h-3 border-l-2 border-t-2 border-green-500 z-20 transition-all duration-300 group-hover:w-6 group-hover:h-6"></div>
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-r-2 border-b-2 border-green-500 z-20 transition-all duration-300 group-hover:w-6 group-hover:h-6"></div>
-
-              {/* Profile Image - Using GitHub Avatar as reliable fallback */}
-              <img
-                src="/photo.jpeg"
-                alt="Maheshwar"
-                className="w-full h-full object-cover filter grayscale contrast-125 hover:contrast-100 hover:grayscale-0 transition-all duration-700"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src =
-                    "https://ui-avatars.com/api/?name=Maheshwar&background=0F1624&color=fff&size=512";
-                }}
-              />
-
-
-
-
-              {/* Overlay Data */}
-              <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent p-3 z-10">
-                <div className="flex items-center gap-2 mb-1">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
-                  <span className="font-mono text-green-500 text-[10px] tracking-widest">ID: Maheswar</span>
-                </div>
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* Photo */}
+        <div className="lg:col-span-4 w-full max-w-sm mx-auto lg:mx-0">
+          <RevealOnScroll delay={100}>
+            <div className="border border-neutral-800 bg-neutral-950/60 p-2">
+              <div className="relative overflow-hidden border border-neutral-800 aspect-[4/5] bg-black">
+                <img
+                  src="/photo.jpeg"
+                  alt="Guru Maheswar Reddy"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src =
+                      "https://ui-avatars.com/api/?name=Guru+Maheswar+Reddy&background=0a0a0a&color=fff&size=800&bold=true";
+                  }}
+                />
               </div>
-
-              {/* Scanline Effect */}
-              <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[size:100%_4px] opacity-20 z-10"></div>
             </div>
           </RevealOnScroll>
         </div>
 
-        {/* Text Column - Expanded */}
-        <div className="flex-grow space-y-6">
-          <RevealOnScroll delay={400}>
-            <div className="relative border-l-2 border-neutral-800 pl-4 hover:border-green-500 transition-colors duration-500">
-              <p className="text-base text-neutral-300 leading-relaxed font-light">
-                {ABOUT.intro}
-              </p>
-            </div>
+        {/* Text */}
+        <div className="lg:col-span-8 space-y-6">
+          <RevealOnScroll delay={200}>
+            <p className="text-base md:text-lg text-neutral-300 leading-relaxed">
+              {ABOUT.intro}
+            </p>
+            <p className="text-base text-neutral-400 leading-relaxed mt-4">
+              {ABOUT.intro2}
+            </p>
           </RevealOnScroll>
 
-          {/* Compact Bullet Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {ABOUT.bullets.map((item, i) => (
-              <RevealOnScroll key={i} delay={600 + (i * 100)}>
-                <div className="group p-3 border border-neutral-800 bg-neutral-950/30 hover:border-neutral-600 hover:bg-neutral-900 hover:-translate-y-1 transition-all duration-300 cursor-default">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Terminal className="w-4 h-4 text-green-500 group-hover:text-green-400 group-hover:rotate-12 transition-all" />
-                    <h4 className="text-white font-bold text-xs tracking-wide group-hover:text-green-400 transition-colors">{item.title}</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {ABOUT.bullets.map((item, i) => {
+              const Icon = focusIcons[i] ?? ShoppingBag;
+              return (
+                <RevealOnScroll key={item.title} delay={300 + i * 100}>
+                  <div className="h-full border border-neutral-800 bg-black/60 p-5 hover:border-neutral-600 transition-colors">
+                    <Icon className="w-5 h-5 text-emerald-500 mb-3" />
+                    <h4 className="text-white font-semibold text-sm">{item.title}</h4>
+                    <p className="text-neutral-500 text-xs leading-relaxed mt-2">{item.desc}</p>
                   </div>
-                  <p className="text-neutral-500 text-[10px] leading-relaxed">{item.desc}</p>
-                </div>
-              </RevealOnScroll>
-            ))}
+                </RevealOnScroll>
+              );
+            })}
           </div>
 
-          {/* Social Connect */}
-          <RevealOnScroll delay={800}>
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-bold text-white bg-blue-600/10 border border-blue-600/30 px-4 py-2 hover:bg-blue-600/20 hover:border-blue-500 transition-all"
-            >
-              <ExternalLink className="w-3 h-3" />
-              CONNECT_ON_LINKEDIN
-            </a>
-          </RevealOnScroll>
-
-          {/* Footer Quote */}
-          <RevealOnScroll delay={900}>
-            <div className="flex items-center gap-3 p-3 bg-neutral-900/50 border-t border-neutral-800 rounded-sm hover:bg-neutral-900 transition-colors duration-300 mt-4">
-              <Cpu className="w-4 h-4 text-neutral-500" />
-              <div className="italic text-neutral-400 text-xs font-mono">
-                "{ABOUT.funFact}"
-              </div>
+          <RevealOnScroll delay={600}>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white border border-neutral-700 px-4 py-2.5 hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+              <a
+                href={SOCIAL_LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white border border-neutral-700 px-4 py-2.5 hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+              >
+                <Github className="w-4 h-4" /> GitHub
+              </a>
+              <a
+                href={`mailto:${SOCIAL_LINKS.email}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white border border-neutral-700 px-4 py-2.5 hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+              >
+                <Mail className="w-4 h-4" /> {SOCIAL_LINKS.email}
+              </a>
             </div>
           </RevealOnScroll>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default About;
