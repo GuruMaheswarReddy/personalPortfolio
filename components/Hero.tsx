@@ -18,7 +18,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span className="text-xs font-mono tracking-wide text-neutral-300">
-              Web Developer <span className="text-neutral-600 mx-1">|</span> Shopify Developer
+              Full Stack Developer <span className="text-neutral-600 mx-1">|</span> Web Application Developer
             </span>
           </div>
 
@@ -27,18 +27,20 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </h1>
 
           <p className="mt-4 text-lg md:text-xl text-neutral-200 font-medium">
-            Web Developer <span className="text-emerald-500 mx-1">|</span> Shopify Developer
+            Full Stack Developer <span className="text-emerald-500 mx-1">|</span> Web Application Developer
             <span className="block text-neutral-400 font-normal mt-1 text-base md:text-lg">
-              Website &amp; Web Application Development
+              Shopify Developer <span className="text-emerald-500 mx-1">|</span> DevOps &amp; Deployment
             </span>
           </p>
 
           <p className="mt-6 text-base md:text-lg text-neutral-400 leading-relaxed max-w-2xl">
-            I am a Web Developer passionate about building modern, responsive websites,
-            powerful e-commerce experiences, and business web applications. I specialize
-            in Shopify development, WordPress, custom website development, and web
-            application deployment. I enjoy transforming business requirements into
-            functional, user-friendly digital solutions.
+            I am a Full Stack Developer with 2+ years of professional experience in
+            building web applications, developing e-commerce platforms, deploying
+            production websites and managing server infrastructure. My experience
+            includes developing ERP, CRM, Payroll and LMS applications, working with
+            modern JavaScript technologies, managing databases, integrating REST APIs
+            and handling VPS and cloud deployments. I have also been involved in 200+
+            production website and application deployments at The Website Makers.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
@@ -94,7 +96,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="px-3 py-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-white font-semibold text-sm">Guru Maheswar Reddy</p>
-                <p className="text-neutral-500 text-xs font-mono mt-0.5">Web Developer · The Website Makers</p>
+                <p className="text-neutral-500 text-xs font-mono mt-0.5">Full Stack Developer · The Website Makers</p>
               </div>
               <span className="text-[10px] font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 shrink-0">
                 Apr 2025 — Present
@@ -104,18 +106,21 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
           <div className="grid grid-cols-3 gap-2 mt-2 text-center">
             <div className="border border-neutral-800 bg-neutral-950/60 px-2 py-3">
-              <p className="text-white font-bold text-sm">2024 — Present</p>
+              <p className="text-white font-bold text-sm">2+ Years</p>
               <p className="text-neutral-500 text-[10px] font-mono mt-1">PRO EXPERIENCE</p>
             </div>
             <div className="border border-neutral-800 bg-neutral-950/60 px-2 py-3">
-              <p className="text-white font-bold text-sm">15+ Projects</p>
-              <p className="text-neutral-500 text-[10px] font-mono mt-1">SHOWCASED WORK</p>
+              <p className="text-emerald-400 font-bold text-sm">200+ Deployments*</p>
+              <p className="text-neutral-500 text-[10px] font-mono mt-1">AT THE WEBSITE MAKERS</p>
             </div>
             <div className="border border-neutral-800 bg-neutral-950/60 px-2 py-3">
-              <p className="text-white font-bold text-sm">Shopify · WP · Node</p>
+              <p className="text-white font-bold text-sm">React · Node · Express</p>
               <p className="text-neutral-500 text-[10px] font-mono mt-1">CORE STACK</p>
             </div>
           </div>
+          <p className="text-[11px] text-neutral-600 mt-2 leading-relaxed">
+            *200+ deployments refers to the company-wide production deployment programme at The Website Makers that I contributed to managing.
+          </p>
         </div>
       </div>
     </div>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ShoppingBag, AppWindow, Rocket } from 'lucide-react';
+import { Github, Linkedin, Mail, Code2, AppWindow, Server } from 'lucide-react';
 import { ABOUT, SOCIAL_LINKS } from '../constants';
 import RevealOnScroll from './RevealOnScroll';
 
-const focusIcons = [ShoppingBag, AppWindow, Rocket];
+const focusIcons = [Code2, AppWindow, Server];
 
 const About: React.FC = () => {
   return (
@@ -48,7 +48,7 @@ const About: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {ABOUT.bullets.map((item, i) => {
-              const Icon = focusIcons[i] ?? ShoppingBag;
+              const Icon = focusIcons[i] ?? Code2;
               return (
                 <RevealOnScroll key={item.title} delay={300 + i * 100}>
                   <div className="h-full border border-neutral-800 bg-black/60 p-5 hover:border-neutral-600 transition-colors">

@@ -1,9 +1,9 @@
 
-import { Project, Job, TechCategory, EducationItem, Publication, Service } from './types';
+import { Project, Job, TechCategory, EducationItem, Publication, Service, ExpertiseArea } from './types';
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/GuruMaheswarReddy",
-  linkedin: "https://www.linkedin.com/in/guru-maheswar-reddy-30a374320",
+  linkedin: "https://www.linkedin.com/in/endla-guru-maheswar-reddy-30a374320/",
   email: "gurumahesh478@gmail.com"
 };
 
@@ -14,61 +14,88 @@ export const TECH_STACK: TechCategory[] = [
       "HTML5",
       "CSS3",
       "JavaScript",
-      "Responsive Web Design",
-      "Bootstrap"
+      "React.js",
+      "Responsive Web Design"
     ]
   },
   {
-    category: "Shopify Development",
+    category: "Backend & Databases",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "MySQL",
+      "MariaDB"
+    ]
+  },
+  {
+    category: "Shopify & WordPress",
     skills: [
       "Shopify Store Development",
       "Shopify Liquid",
       "Theme Customization",
       "Custom Sections",
-      "Shopify Store Management",
-      "Shopify App Integrations"
+      "Shopify App Integrations",
+      "WordPress Customization"
     ]
   },
   {
-    category: "CMS Development",
+    category: "ERP & Business Applications",
     skills: [
-      "WordPress",
-      "Theme Customization",
-      "Plugin Integration"
+      "School ERP",
+      "CRM Systems",
+      "Payroll Systems",
+      "LMS Development",
+      "Business Management Systems"
     ]
   },
   {
-    category: "Backend & Database",
+    category: "DevOps, Hosting & Deployment",
     skills: [
-      "Node.js",
-      "Express.js",
-      "MySQL",
-      "MariaDB",
-      "REST API Integration"
-    ]
-  },
-  {
-    category: "Tools & Deployment",
-    skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
+      "VPS Management",
+      "Ubuntu Linux",
       "Hostinger",
+      "Coolify",
       "Vercel",
-      "Domain & DNS Configuration"
+      "Cloudflare",
+      "Domains, DNS & SSL",
+      "Git & GitHub"
     ]
   }
 ];
 
+export const EXPERTISE: ExpertiseArea[] = [
+  {
+    title: 'Full-Stack Web Development',
+    description: 'Responsive business websites and web applications with React frontends, Node.js/Express backends, REST APIs and MySQL/MariaDB databases.',
+    skills: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'MySQL', 'MariaDB']
+  },
+  {
+    title: 'ERP & Business Applications',
+    description: 'Customized ERP, CRM, Payroll and LMS solutions — including School ERP platforms — with database-driven functionality and API integrations.',
+    skills: ['School ERP', 'CRM', 'Payroll Systems', 'LMS', 'API Integrations']
+  },
+  {
+    title: 'Production Deployment & Server Management',
+    description: 'VPS and cloud infrastructure on Hostinger, Coolify and Vercel — Ubuntu Linux servers, domains, DNS, SSL certificates and Cloudflare, with monitoring and troubleshooting.',
+    skills: ['VPS', 'Ubuntu Linux', 'Coolify', 'Hostinger', 'Vercel', 'Cloudflare']
+  },
+  {
+    title: 'Shopify & E-Commerce Development',
+    description: 'Shopify store development, Liquid theme customization and custom sections, with payment gateway, shipping and third-party app integrations.',
+    skills: ['Shopify', 'Liquid', 'Theme Customization', 'Custom Sections', 'WordPress']
+  }
+];
+
 export const ABOUT = {
-  intro: "I am a Web Developer passionate about building modern, responsive websites, powerful e-commerce experiences, and business web applications. I specialize in Shopify development, WordPress, custom website development, and web application deployment. I enjoy transforming business requirements into functional, user-friendly digital solutions.",
-  intro2: "Since April 2024, I have worked professionally as a Web Developer â€” first at Arshith Fresh India Pvt. Ltd. and currently at The Website Makers. My day-to-day work covers business websites and e-commerce stores, custom Shopify themes and sections, WordPress development, business management systems built with Node.js and MySQL, and the full deployment cycle of hosting, domains, DNS and third-party integrations including payment gateways and shipping services.",
+  intro: "I am a Full Stack Developer with 2+ years of professional experience in building web applications, developing e-commerce platforms, deploying production websites and managing server infrastructure. My experience includes developing ERP, CRM, Payroll and LMS applications, working with modern JavaScript technologies, managing databases, integrating REST APIs and handling VPS and cloud deployments. I have also been involved in 200+ production website and application deployments at The Website Makers.",
+  intro2: "At The Website Makers, I specialise in full-stack web application development — React frontends and Node.js/Express backends with MySQL and MariaDB — building ERP, CRM, Payroll and LMS business applications, and managing production infrastructure on VPS and cloud hosting with Coolify, Hostinger and Vercel, including Ubuntu Linux servers, domains, DNS, SSL and Cloudflare. Before that, at Arshith Fresh India Pvt. Ltd., my work focused on Shopify and e-commerce development.",
   bullets: [
-    { title: "Shopify Development", desc: "Store development, custom Liquid themes and sections, app integrations and ongoing store management." },
-    { title: "Web Applications", desc: "Custom business websites and management systems using Node.js, MySQL and REST API integrations." },
-    { title: "Deployment & Maintenance", desc: "Hosting, domain and DNS configuration, deployment on Hostinger, Vercel and GitHub, plus debugging and performance optimisation." }
+    { title: "Full-Stack Development", desc: "React frontends and Node.js/Express backends, REST APIs and MySQL/MariaDB databases for responsive business websites and web applications." },
+    { title: "ERP & Business Applications", desc: "Customized School ERP, CRM, Payroll and LMS platforms with database-driven functionality and API integrations." },
+    { title: "Production Deployment & DevOps", desc: "VPS and cloud infrastructure on Hostinger, Coolify and Vercel — domains, DNS, SSL, Cloudflare and server monitoring on Ubuntu Linux." }
   ],
-  funFact: "I enjoy transforming business requirements into functional, user-friendly digital solutions."
+  funFact: "I enjoy transforming business requirements into functional, production-ready digital solutions."
 };
 
 export const EDUCATION: EducationItem[] = [
@@ -139,54 +166,92 @@ export const EXPERIENCE: Job[] = [
     role: 'Web Developer',
     company: 'The Website Makers',
     period: 'April 2025 – Present',
-    description: [
-      'Developing professional business websites and custom web applications.',
-      'Building and customizing Shopify e-commerce stores.',
-      'Developing custom Shopify sections, Liquid templates and storefront functionality.',
-      'Developing ERP systems, CRM systems and business management applications.',
-      'Working on School ERP, LMS, Payroll and other business web applications.',
-      'Developing backend functionality using Node.js, Express.js and MySQL.',
-      'Database design, configuration and integration.',
-      'REST API development and third-party API integrations.',
-      'Payment gateway and shipping integration.',
-      'Deploying websites and web applications to production servers.',
-      'Managing Hostinger hosting, Node.js applications, domains and DNS configurations.',
-      'Managing GitHub repositories, code updates and deployment workflows.',
-      'Deploying applications through Hostinger and Vercel.',
-      'Troubleshooting production issues, server errors, database connection issues and deployment failures.',
-      'Maintaining and optimizing live websites and applications.'
+    summary: 'Working as a Web Developer, specializing in full-stack web application development, production deployments, cloud infrastructure management and business application development.',
+    description: [],
+    groups: [
+      {
+        title: 'Full-Stack Web Development',
+        items: [
+          'Developing and maintaining responsive business websites and web applications.',
+          'Building frontend interfaces using HTML, CSS, JavaScript and React.js.',
+          'Developing backend applications using Node.js and Express.js.',
+          'Building REST APIs and integrating third-party services.',
+          'Working with MySQL and MariaDB databases.',
+          'Developing and maintaining ERP, CRM, Payroll and LMS applications.'
+        ]
+      },
+      {
+        title: 'ERP & Business Application Development',
+        items: [
+          'Developing customized ERP and business management solutions.',
+          'Working on School ERP, Payroll systems, CRM and Learning Management Systems.',
+          'Implementing database-driven business functionality.',
+          'Developing API integrations and application workflows.',
+          'Troubleshooting and maintaining production applications.'
+        ]
+      },
+      {
+        title: 'Production Deployment',
+        items: [
+          'Deploying websites and applications across multiple hosting environments.',
+          'Configuring VPS and cloud infrastructure.',
+          'Managing production servers using Hostinger, Coolify and Ubuntu Linux.',
+          'Configuring domains, DNS records, SSL certificates and Cloudflare.',
+          'Managing GitHub repositories and deployment workflows.',
+          'Deploying applications using Vercel and Coolify.',
+          'Monitoring server resources and application performance.',
+          'Troubleshooting deployment failures, server errors and database connectivity issues.'
+        ]
+      },
+      {
+        title: 'E-commerce & Shopify Development',
+        items: [
+          'Developing Shopify e-commerce stores.',
+          'Shopify Liquid development and theme customization.',
+          'Building custom Shopify sections and storefront functionality.',
+          'Integrating payment gateways, shipping services and third-party applications.',
+          'Maintaining and optimizing e-commerce websites.'
+        ]
+      }
     ],
+    highlight: {
+      value: '200+',
+      label: 'production website & application deployments at The Website Makers',
+      note: 'A company-wide deployment programme I contributed to managing — not an individual deployment count.'
+    },
     stack: [
-      'Shopify',
-      'Liquid',
-      'HTML5',
-      'CSS3',
-      'JavaScript',
+      'React.js',
       'Node.js',
       'Express.js',
       'MySQL',
+      'MariaDB',
       'REST APIs',
-      'GitHub',
+      'Shopify Liquid',
+      'WordPress',
       'Hostinger',
-      'Vercel'
+      'Coolify',
+      'Ubuntu Linux',
+      'Vercel',
+      'Cloudflare',
+      'VPS',
+      'GitHub'
     ]
   },
   {
     role: 'Web Developer',
     company: 'Arshith Fresh India Pvt. Ltd.',
     period: 'April 2024 – April 2025',
+    summary: 'My work at this company was primarily focused on Shopify and e-commerce development.',
     description: [
-      'Primarily focused on Shopify and e-commerce website development.',
       'Shopify store development and configuration.',
       'Shopify theme customization.',
       'Shopify Liquid, HTML, CSS and JavaScript development.',
-      'Creating custom storefront sections and layouts.',
-      'Product, collection and category management.',
+      'Custom storefront section development.',
+      'Product and collection management.',
       'Responsive e-commerce website development.',
       'Shopify app and third-party integrations.',
-      'Improving storefront UI/UX and shopping experiences.',
-      'Website maintenance and troubleshooting.',
-      'Supporting e-commerce website launches and deployments.'
+      'Storefront UI/UX improvements.',
+      'E-commerce website maintenance and troubleshooting.'
     ],
     stack: [
       'Shopify',
@@ -196,35 +261,34 @@ export const EXPERIENCE: Job[] = [
       'JavaScript',
       'Responsive Design',
       'Git'
-    ],
-    companyAchievement: 'Arshith Fresh India Pvt. Ltd. has completed 200+ deployments.'
+    ]
   }
 ];
 
 export const SERVICES: Service[] = [
   {
+    title: 'Full-Stack Web Development',
+    description: 'Responsive business websites and web applications with React.js frontends, Node.js and Express.js backends, REST APIs and MySQL/MariaDB databases.'
+  },
+  {
+    title: 'ERP & Business Applications',
+    description: 'Customized ERP, CRM, Payroll and LMS solutions — including School ERP — with database-driven functionality, API integrations and application workflows.'
+  },
+  {
+    title: 'Production Deployment & Server Management',
+    description: 'VPS and cloud infrastructure management on Hostinger, Coolify and Vercel — Ubuntu Linux servers, domains, DNS, SSL certificates and Cloudflare configuration, with monitoring and troubleshooting.'
+  },
+  {
     title: 'Shopify Development',
-    description: 'Shopify store development, custom Liquid theme development, custom sections, theme customization and app integrations for e-commerce businesses.'
+    description: 'Shopify store development, Liquid theme customization, custom sections and storefront functionality, with payment gateway and shipping integrations.'
   },
   {
     title: 'WordPress Development',
     description: 'WordPress website development and customization, including theme customization and plugin integration for business websites.'
   },
   {
-    title: 'Custom Website Development',
-    description: 'Professional, responsive business websites built with HTML5, CSS3 and JavaScript with modern UI/UX and clean, maintainable code.'
-  },
-  {
-    title: 'Web Applications & Business Systems',
-    description: 'Custom web applications and business management systems built with Node.js, Express.js and MySQL, with REST API and database integrations.'
-  },
-  {
-    title: 'Deployment, Hosting & DNS',
-    description: 'Application deployment on Hostinger, Vercel and GitHub, along with website hosting management, domain configuration and DNS setup.'
-  },
-  {
-    title: 'Maintenance & Optimisation',
-    description: 'Ongoing website maintenance, debugging, performance optimisation and third-party integrations including payment gateways and shipping services.'
+    title: 'Maintenance & Troubleshooting',
+    description: 'Ongoing maintenance and optimisation of live websites and applications, including production troubleshooting across servers, databases and deployments.'
   }
 ];
 
@@ -319,7 +383,7 @@ export const PROJECTS: Project[] = [
     id: 'P10',
     title: 'School ERP \u2013 EduGlobal Innovations',
     description: 'School ERP web application work for an education solutions provider partnering with schools across India.',
-    tech: ['JavaScript', 'Node.js', 'MySQL', 'REST API Integration'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs'],
     category: 'Web Application',
     contribution: 'Web application development as part of professional project work at The Website Makers.',
     link: 'https://www.eduglobalinnovations.com',
@@ -329,15 +393,15 @@ export const PROJECTS: Project[] = [
     id: 'P11',
     title: 'Learnvix LMS',
     description: 'Learning management system (LMS) web application work focused on course delivery and student access.',
-    tech: ['JavaScript', 'Node.js', 'MySQL', 'Responsive Design'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs'],
     category: 'Web Application',
     contribution: 'Web application development delivered as part of professional project work.'
   },
   {
     id: 'P12',
     title: 'One Tax Payroll',
-    description: 'Business website and compliance platform for a CA-led payroll, invoicing and tax compliance services provider.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    description: 'Payroll business web application for a CA-led payroll, invoicing and tax compliance services provider.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs'],
     category: 'Web Application',
     contribution: 'Website and web application development as professional project work at The Website Makers.',
     link: 'https://onetaxpayroll.com',
@@ -355,7 +419,7 @@ export const PROJECTS: Project[] = [
     id: 'P14',
     title: 'OnMyAssist',
     description: 'Business web platform development work delivered as part of professional client project experience.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs'],
     category: 'Web Application',
     contribution: 'Web application development and maintenance as part of professional project work.'
   },
@@ -363,7 +427,7 @@ export const PROJECTS: Project[] = [
     id: 'P15',
     title: 'XPORTE',
     description: 'Business web application development work delivered as part of professional client project experience.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'MySQL'],
+    tech: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'REST APIs'],
     category: 'Web Application',
     contribution: 'Website and web application development as part of professional project work at The Website Makers.'
   }

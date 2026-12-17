@@ -64,7 +64,7 @@ const Contact: React.FC = () => {
               <span>
                 <span className="block text-white font-semibold text-sm">Connect on LinkedIn</span>
                 <span className="block text-neutral-400 text-sm mt-0.5 group-hover:text-neutral-200 break-all">
-                  linkedin.com/in/guru-maheswar-reddy-30a374320
+                  linkedin.com/in/endla-guru-maheswar-reddy-30a374320
                 </span>
               </span>
             </a>

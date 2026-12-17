@@ -11,13 +11,30 @@ export interface Project {
   status?: 'LIVE' | 'DEV' | 'ARCHIVED';
 }
 
+export interface JobGroup {
+  title: string;
+  items: string[];
+}
+
 export interface Job {
   role: string;
   company: string;
   period: string;
+  summary?: string;
   description: string[];
+  groups?: JobGroup[];
+  highlight?: {
+    value: string;
+    label: string;
+    note: string;
+  };
   stack: string[];
-  companyAchievement?: string;
+}
+
+export interface ExpertiseArea {
+  title: string;
+  description: string;
+  skills: string[];
 }
 
 export interface EducationItem {

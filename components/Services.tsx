@@ -1,9 +1,9 @@
 import React from 'react';
-import { ShoppingBag, Globe, Code2, AppWindow, Rocket, Wrench } from 'lucide-react';
+import { Code2, AppWindow, Server, ShoppingBag, Globe, Wrench } from 'lucide-react';
 import { SERVICES } from '../constants';
 import RevealOnScroll from './RevealOnScroll';
 
-const icons = [ShoppingBag, Globe, Code2, AppWindow, Rocket, Wrench];
+const icons = [Code2, AppWindow, Server, ShoppingBag, Globe, Wrench];
 
 const Services: React.FC = () => {
   return (

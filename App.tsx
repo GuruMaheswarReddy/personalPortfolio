@@ -1,19 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import {
   Mail, Github, Linkedin, Menu, X,
-  Code2, ShoppingBag, Globe, Database, Rocket, Briefcase, Trophy
+  Code2, ShoppingBag, Database, Rocket, Briefcase, AppWindow
 } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import ProjectCard from './components/ProjectCard';
 import Services from './components/Services';
+import Expertise from './components/Expertise';
 import Contact from './components/Contact';
 import Education from './components/Education';
 import Publications from './components/Publications';
 import RevealOnScroll from './components/RevealOnScroll';
 import { PROJECTS, EXPERIENCE, TECH_STACK, SOCIAL_LINKS } from './constants';
 
-const skillIcons = [Code2, ShoppingBag, Globe, Database, Rocket];
+const skillIcons = [Code2, Database, ShoppingBag, AppWindow, Rocket];
 const projectFilters = ['All Work', 'E-commerce', 'Web Application'] as const;
 
 const App: React.FC = () => {
@@ -47,6 +48,7 @@ const App: React.FC = () => {
     { label: 'Home', id: 'home' },
     { label: 'About', id: 'about' },
     { label: 'Experience', id: 'experience' },
+    { label: 'Expertise', id: 'expertise' },
     { label: 'Skills', id: 'skills' },
     { label: 'Projects', id: 'projects' },
     { label: 'Services', id: 'services' },
@@ -78,7 +80,7 @@ const App: React.FC = () => {
               </span>
               <span className="leading-tight">
                 <span className="block font-bold tracking-wide text-white text-sm">Guru Maheswar Reddy</span>
-                <span className="block text-[11px] text-neutral-500 font-mono">Web Developer · Shopify Developer</span>
+                <span className="block text-[11px] text-neutral-500 font-mono">Full Stack Developer · Shopify Developer</span>
               </span>
             </button>
 
@@ -153,9 +155,8 @@ const App: React.FC = () => {
                 Professional Experience
               </h2>
               <p className="text-neutral-500 mt-2 max-w-2xl">
-                My professional journey as a Web Developer from April 2024 to the present —
-                spanning Shopify development, ERP and business web applications,
-                and production deployment.
+                Full-stack development, ERP and business applications, Shopify
+                e-commerce and production deployments — April 2024 to the present.
               </p>
             </RevealOnScroll>
 
@@ -174,22 +175,54 @@ const App: React.FC = () => {
                       </span>
                     </div>
 
-                    <ul className="list-disc ml-5 space-y-1.5 mt-4 marker:text-neutral-600">
-                      {job.description.map((desc, i) => (
-                        <li key={i} className="text-neutral-400 leading-relaxed text-sm md:text-[15px]">
-                          {desc}
-                        </li>
-                      ))}
-                    </ul>
+                    {job.summary && (
+                      <p className="text-neutral-300 leading-relaxed mt-3 text-sm md:text-[15px] max-w-3xl">
+                        {job.summary}
+                      </p>
+                    )}
 
-                    {job.companyAchievement && (
-                      <div className="mt-5 flex items-start gap-3 border border-emerald-500/30 bg-emerald-500/5 px-4 py-3">
-                        <Trophy className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                        <p className="text-sm text-neutral-300">
-                          <span className="font-semibold text-emerald-400">Company achievement: </span>
-                          {job.companyAchievement}
-                        </p>
+                    {job.highlight && (
+                      <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 border border-emerald-500/40 bg-emerald-500/5 px-5 py-4 max-w-3xl">
+                        <span className="text-4xl md:text-5xl font-bold text-emerald-400 leading-none shrink-0">
+                          {job.highlight.value}
+                        </span>
+                        <span>
+                          <span className="block text-white font-semibold text-sm md:text-base">
+                            {job.highlight.label}
+                          </span>
+                          <span className="block text-neutral-500 text-xs mt-1 leading-relaxed">
+                            {job.highlight.note}
+                          </span>
+                        </span>
                       </div>
+                    )}
+
+                    {job.groups ? (
+                      <div className="mt-6 space-y-6 max-w-4xl">
+                        {job.groups.map((group) => (
+                          <div key={group.title}>
+                            <h4 className="text-white font-semibold text-sm md:text-[15px] flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 bg-emerald-500 shrink-0" />
+                              {group.title}
+                            </h4>
+                            <ul className="list-disc ml-6 mt-2 space-y-1.5 marker:text-neutral-600 md:columns-2 md:gap-10">
+                              {group.items.map((item, i) => (
+                                <li key={i} className="text-neutral-400 leading-relaxed text-sm break-inside-avoid">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <ul className="list-disc ml-5 space-y-1.5 mt-4 marker:text-neutral-600">
+                        {job.description.map((desc, i) => (
+                          <li key={i} className="text-neutral-400 leading-relaxed text-sm md:text-[15px]">
+                            {desc}
+                          </li>
+                        ))}
+                      </ul>
                     )}
 
                     <div className="flex flex-wrap gap-2 mt-5">
@@ -204,6 +237,11 @@ const App: React.FC = () => {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* Technical Expertise */}
+        <section id="expertise" className="py-16 lg:py-20 border-b border-neutral-900">
+          <Expertise />
         </section>
 
         {/* Skills */}
@@ -320,7 +358,7 @@ const App: React.FC = () => {
             <div>
               <p className="font-bold text-white">Guru Maheswar Reddy</p>
               <p className="text-xs text-neutral-500 font-mono mt-1">
-                Web Developer · Shopify Developer · Website &amp; Web Application Development
+                Full Stack Developer · Web Application Developer · Shopify Developer · DevOps &amp; Deployment
               </p>
               <p className="text-xs text-neutral-600 mt-1">
                 © {new Date().getFullYear()} Guru Maheswar Reddy. Built with React, Vite and Tailwind CSS.
