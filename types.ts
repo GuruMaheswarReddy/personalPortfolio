@@ -1,16 +1,4 @@
 
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tech: string[];
-  category: string;
-  contribution: string;
-  link?: string;
-  image?: string;
-  status?: 'LIVE' | 'DEV' | 'ARCHIVED';
-}
-
 export interface JobGroup {
   title: string;
   items: string[];

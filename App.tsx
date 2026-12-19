@@ -5,23 +5,20 @@ import {
 } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
-import ProjectCard from './components/ProjectCard';
 import Services from './components/Services';
 import Expertise from './components/Expertise';
 import Contact from './components/Contact';
 import Education from './components/Education';
 import Publications from './components/Publications';
 import RevealOnScroll from './components/RevealOnScroll';
-import { PROJECTS, EXPERIENCE, TECH_STACK, SOCIAL_LINKS } from './constants';
+import { EXPERIENCE, TECH_STACK, SOCIAL_LINKS } from './constants';
 
 const skillIcons = [Code2, Server, Database, ShoppingBag, Rocket];
-const projectFilters = ['All Work', 'E-commerce', 'Web Application'] as const;
 
 const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mounted, setMounted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [projectFilter, setProjectFilter] = useState<(typeof projectFilters)[number]>('All Work');
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -50,16 +47,11 @@ const App: React.FC = () => {
     { label: 'Experience', id: 'experience' },
     { label: 'Expertise', id: 'expertise' },
     { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
     { label: 'Services', id: 'services' },
     { label: 'Education', id: 'education' },
     { label: 'Contact', id: 'contact' }
   ];
 
-  const visibleProjects =
-    projectFilter === 'All Work'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === projectFilter);
 
   return (
     <div className="min-h-screen bg-black text-neutral-200 font-sans relative">
@@ -280,51 +272,6 @@ const App: React.FC = () => {
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="py-16 lg:py-20 border-b border-neutral-900">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <RevealOnScroll>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">Featured Projects</h2>
-              <p className="text-neutral-500 mt-2 max-w-2xl">
-                Selected e-commerce and web application work from my professional
-                experience at The Website Makers and Arshith Fresh India Pvt. Ltd.
-                These are client projects I contributed to as a developer.
-              </p>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={100}>
-              <div className="flex flex-wrap gap-2 mt-8" role="group" aria-label="Filter projects by category">
-                {projectFilters.map((filter) => (
-                  <button
-                    key={filter}
-                    onClick={() => setProjectFilter(filter)}
-                    aria-pressed={projectFilter === filter}
-                    className={`px-4 py-2 text-sm font-medium border transition-colors ${
-                      projectFilter === filter
-                        ? 'bg-white text-black border-white'
-                        : 'border-neutral-700 text-neutral-300 hover:border-neutral-500 hover:text-white'
-                    }`}
-                  >
-                    {filter}
-                  </button>
-                ))}
-              </div>
-            </RevealOnScroll>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-              {visibleProjects.map((project, index) => (
-                <RevealOnScroll key={project.id} delay={(index % 3) * 100} className="h-full">
-                  <ProjectCard project={project} />
-                </RevealOnScroll>
-              ))}
-            </div>
-
-            {visibleProjects.length === 0 && (
-              <p className="text-neutral-500 text-sm mt-8">No projects in this category yet.</p>
-            )}
           </div>
         </section>
 

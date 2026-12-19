@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Mail, Github, Linkedin, MapPin } from 'lucide-react';
+import { Mail, Github, Linkedin, MapPin } from 'lucide-react';
 import { SOCIAL_LINKS } from '../constants';
 
 interface HeroProps {
@@ -41,13 +41,6 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <button
-              onClick={() => onNavigate('projects')}
-              className="group bg-white text-black px-6 py-3.5 font-semibold text-sm tracking-wide hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
-            >
-              View Projects
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
             <button
               onClick={() => onNavigate('contact')}
               className="border border-neutral-700 text-white px-6 py-3.5 font-semibold text-sm tracking-wide hover:border-emerald-500 hover:text-emerald-400 transition-colors flex items-center justify-center gap-2"
