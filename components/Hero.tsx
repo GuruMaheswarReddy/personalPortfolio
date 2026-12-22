@@ -86,17 +86,17 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="px-3 py-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-white font-semibold text-sm">Guru Maheswar Reddy</p>
-                <p className="text-neutral-500 text-xs font-mono mt-0.5">Full Stack Developer · The Website Makers</p>
+                <p className="text-neutral-500 text-xs font-mono mt-0.5">Web Developer · The Website Makers</p>
               </div>
               <span className="text-[10px] font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 shrink-0">
-                Apr 2025 — Present
+                Apr 2026 — Present
               </span>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 mt-2 text-center">
             <div className="border border-neutral-800 bg-neutral-950/60 px-2 py-3">
-              <p className="text-white font-bold text-sm">2+ Years</p>
+              <p className="text-white font-bold text-sm">1.5+ Years</p>
               <p className="text-neutral-500 text-[10px] font-mono mt-1">PRO EXPERIENCE</p>
             </div>
             <div className="border border-neutral-800 bg-neutral-950/60 px-2 py-3">

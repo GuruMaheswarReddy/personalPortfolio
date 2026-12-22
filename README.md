@@ -7,8 +7,8 @@ Live site: https://personal-portfolio-theta-eosin-10.vercel.app/
 
 ## Experience shown
 
-- **Web Developer — The Website Makers** (April 2025 – Present)
-- **Web Developer — Arshith Fresh India Pvt. Ltd.** (April 2024 – April 2025)
+- **Web Developer — The Website Makers** (April 2026 – Present)
+- **Software Developer — Arshith Fresh India Pvt. Ltd.** (April 2025 – April 2026)
 
 ## Tech stack
 

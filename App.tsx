@@ -148,7 +148,7 @@ const App: React.FC = () => {
               </h2>
               <p className="text-neutral-500 mt-2 max-w-2xl">
                 Full-stack development, ERP and business applications, Shopify
-                e-commerce and production deployments — April 2024 to the present.
+                e-commerce and production deployments — April 2025 to the present.
               </p>
             </RevealOnScroll>
 

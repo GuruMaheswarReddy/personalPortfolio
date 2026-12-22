@@ -81,7 +81,7 @@ export const EXPERTISE: ExpertiseArea[] = [
 ];
 
 export const ABOUT = {
-  intro: "I am a Full Stack Developer with 2+ years of professional experience in building web applications, developing e-commerce platforms, deploying production websites and managing server infrastructure. My experience includes developing ERP, CRM, Payroll and LMS applications, working with modern JavaScript technologies, managing databases, integrating REST APIs and handling VPS and cloud deployments. I have also been involved in 200+ production website and application deployments at The Website Makers.",
+  intro: "I am a Full Stack Developer with 1.5+ years of professional experience in building web applications, developing e-commerce platforms, deploying production websites and managing server infrastructure. My experience includes developing ERP, CRM, Payroll and LMS applications, working with modern JavaScript technologies, managing databases, integrating REST APIs and handling VPS and cloud deployments. I have also been involved in 200+ production website and application deployments at The Website Makers.",
   intro2: "At The Website Makers, I specialise in full-stack web application development — React frontends and Node.js/Express backends with MySQL and MariaDB — building ERP, CRM, Payroll and LMS business applications, and managing production infrastructure on VPS and cloud hosting with Coolify, Hostinger and Vercel, including Ubuntu Linux servers, domains, DNS, SSL and Cloudflare. Before that, at Arshith Fresh India Pvt. Ltd., my work focused on Shopify and e-commerce development.",
   bullets: [
     { title: "Full-Stack Development", desc: "React frontends and Node.js/Express backends, REST APIs and MySQL/MariaDB databases for responsive business websites and web applications." },
@@ -158,7 +158,7 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'Web Developer',
     company: 'The Website Makers',
-    period: 'April 2025 – Present',
+    period: 'April 2026 – Present',
     summary: 'Working as a Web Developer, specializing in full-stack web application development, production deployments, cloud infrastructure management and business application development.',
     description: [],
     groups: [
@@ -231,9 +231,9 @@ export const EXPERIENCE: Job[] = [
     ]
   },
   {
-    role: 'Web Developer',
+    role: 'Software Developer',
     company: 'Arshith Fresh India Pvt. Ltd.',
-    period: 'April 2024 – April 2025',
+    period: 'April 2025 – April 2026',
     summary: 'My work at this company was primarily focused on Shopify and e-commerce development.',
     description: [
       'Shopify store development and configuration.',
