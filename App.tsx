@@ -49,21 +49,17 @@ export default function App() {
     <main id="main">
       <section id="home" className={`hero section-wrap ${visible ? 'entered' : ''}`}>
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> FULL STACK · PRODUCTION DEPLOYMENT <span className="eyebrow-line" /></p>
-          <h1>Building for<br /><span className="accent">the real world.</span></h1>
-          <p className="hero-role">Full Stack Developer <i>·</i> Production Deployment Engineer</p>
-          <p className="hero-desc">I build reliable web applications and keep production systems moving—from React and Node.js features to the infrastructure, integrations, and releases behind them.</p>
+          <p className="eyebrow"><span className="status-dot" /> PORTFOLIO · INDIA <span className="eyebrow-line" /></p>
+          <h1>Guru Maheswar<br /><span className="accent">Reddy.</span></h1>
+          <p className="hero-role">Full Stack Developer <i>|</i> Production Deployment Engineer</p>
+          <p className="hero-desc">I develop responsive web applications and support production systems—from React and TypeScript interfaces to Node.js APIs, database setup, integrations, and releases.</p>
           <div className="hero-actions"><a className="button button-primary" href="#projects" onClick={(e) => { e.preventDefault(); navigate('projects'); }}>Explore my work <ArrowDownRight size={17} /></a><a className="button button-quiet" href={`mailto:${SOCIAL_LINKS.email}`}>Get in touch <ArrowUpRight size={16} /></a></div>
           <div className="hero-links"><a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a><a href={`mailto:${SOCIAL_LINKS.email}`}><Mail size={16} /> Email</a></div>
         </div>
         <div className="hero-visual">
-          <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
           <div className="profile-card"><img src="/photo.jpeg" alt="Guru Maheswar Reddy" /><div className="profile-caption"><span>GURU MAHESWAR REDDY</span><span>INDIA · SOFTWARE & SYSTEMS</span></div></div>
-          <div className="hero-float float-stack"><span className="float-icon"><Code2 size={17} /></span><span><b>Full stack</b><small>React · Node · TypeScript</small></span></div>
-          <div className="hero-float float-deploy"><span className="float-icon"><Rocket size={17} /></span><span><b>Production ready</b><small>Build · Ship · Support</small></span></div>
-          <span className="visual-index">01 / 05 — ENGINEERING</span>
         </div>
-        <div className="hero-bottom"><span>PRODUCT THINKING. OPERATIONAL DETAIL.</span><span>SCROLL TO EXPLORE <ChevronRight size={14} className="rotate-down" /></span></div>
+        <div className="hero-bottom"><span>WEB APPLICATIONS · BUSINESS SYSTEMS · PRODUCTION</span><span>SCROLL TO EXPLORE <ChevronRight size={14} className="rotate-down" /></span></div>
       </section>
 
       <section className="proof-strip" aria-label="Professional focus"><div className="proof-inner"><div><strong>200<span>+</span></strong><span>production deployments<br />contributed to at team scale</span></div><div><strong>Full</strong><span>stack delivery across<br />frontend, API and data</span></div><div><strong>Live</strong><span>systems supported through<br />release and troubleshooting</span></div><div className="proof-note"><ShieldCheck size={19} /><span>Hands-on delivery with care for<br />stability, security and continuity</span></div></div></section>
