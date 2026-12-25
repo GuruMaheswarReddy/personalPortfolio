@@ -1,336 +1,92 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  Mail, Github, Linkedin, Menu, X,
-  Code2, ShoppingBag, Database, Rocket, Briefcase, Server
+  ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Check, ChevronRight,
+  Code2, Database, Github, GitBranch, Globe2, Linkedin, Mail, Menu,
+  MonitorCog, Rocket, Server, ShieldCheck, Workflow, X, Zap,
 } from 'lucide-react';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Expertise from './components/Expertise';
-import Contact from './components/Contact';
-import Education from './components/Education';
-import Publications from './components/Publications';
-import RevealOnScroll from './components/RevealOnScroll';
-import { EXPERIENCE, TECH_STACK, SOCIAL_LINKS } from './constants';
+import { EDUCATION, EXPERIENCE, PROJECTS, SOCIAL_LINKS, TECH_STACK } from './constants';
 
-const skillIcons = [Code2, Server, Database, ShoppingBag, Rocket];
+const IconMap = [Code2, Server, Database, MonitorCog, Workflow];
 
-const App: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [mounted, setMounted] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-    setMounted(true);
-    const timeout = setTimeout(() => window.scrollTo(0, 0), 50);
-    return () => clearTimeout(timeout);
+    setVisible(true);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    document.querySelectorAll('main section[id]').forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(id);
-      setIsMobileMenuOpen(false);
-    }
+  const navigate = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setActive(id);
+    setMenuOpen(false);
   };
+  const nav = [ ['About', 'about'], ['Experience', 'experience'], ['Projects', 'projects'], ['Skills', 'skills'], ['Contact', 'contact'] ];
 
-  if (!mounted) return <div className="bg-black h-screen w-full" />;
+  return <div className="site-shell">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="topbar">
+      <div className="nav-wrap">
+        <a className="brand" href="#home" aria-label="Guru Maheswar Reddy, home">
+          <span className="brand-mark">GR</span><span><strong>Guru Maheswar Reddy</strong><small>FULL STACK · PRODUCTION ENGINEERING</small></span>
+        </a>
+        <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
+          {nav.map(([label, id]) => <a key={id} className={active === id ? 'active' : ''} href={`#${id}`} onClick={(e) => { e.preventDefault(); navigate(id); }}>{label}</a>)}
+          <a className="nav-cta" href={`mailto:${SOCIAL_LINKS.email}`}>Let’s talk <ArrowUpRight size={15} /></a>
+        </nav>
+        <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </div>
+    </header>
 
-  const navItems = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'Expertise', id: 'expertise' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Services', id: 'services' },
-    { label: 'Education', id: 'education' },
-    { label: 'Contact', id: 'contact' }
-  ];
-
-
-  return (
-    <div className="min-h-screen bg-black text-neutral-200 font-sans relative">
-      {/* Background grid (subtle, existing brand motif) */}
-      <div className="fixed inset-0 bg-grid opacity-20 pointer-events-none z-0" aria-hidden="true" />
-
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full z-50 border-b border-neutral-800 bg-black/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <button
-              onClick={() => scrollTo('home')}
-              className="flex items-center gap-2.5 text-left"
-              aria-label="Back to top"
-            >
-              <span className="w-8 h-8 bg-emerald-500 text-black font-bold text-sm flex items-center justify-center shrink-0">
-                GR
-              </span>
-              <span className="leading-tight">
-                <span className="block font-bold tracking-wide text-white text-sm">Guru Maheswar Reddy</span>
-                <span className="block text-[11px] text-neutral-500 font-mono">Full Stack Developer · Shopify Developer</span>
-              </span>
-            </button>
-
-            <div className="hidden lg:block">
-              <div className="flex items-center space-x-1">
-                {navItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollTo(item.id)}
-                    className={`px-3 py-2 text-sm font-medium transition-colors ${
-                      activeSection === item.id
-                        ? 'text-white border-b-2 border-emerald-500'
-                        : 'text-neutral-400 hover:text-white'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:hidden">
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-neutral-300 hover:text-white p-2"
-                aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              >
-                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
-          </div>
+    <main id="main">
+      <section id="home" className={`hero section-wrap ${visible ? 'entered' : ''}`}>
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> FULL STACK · PRODUCTION DEPLOYMENT <span className="eyebrow-line" /></p>
+          <h1>Building for<br /><span className="accent">the real world.</span></h1>
+          <p className="hero-role">Full Stack Developer <i>·</i> Production Deployment Engineer</p>
+          <p className="hero-desc">I build reliable web applications and keep production systems moving—from React and Node.js features to the infrastructure, integrations, and releases behind them.</p>
+          <div className="hero-actions"><a className="button button-primary" href="#projects" onClick={(e) => { e.preventDefault(); navigate('projects'); }}>Explore my work <ArrowDownRight size={17} /></a><a className="button button-quiet" href={`mailto:${SOCIAL_LINKS.email}`}>Get in touch <ArrowUpRight size={16} /></a></div>
+          <div className="hero-links"><a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a><a href={`mailto:${SOCIAL_LINKS.email}`}><Mail size={16} /> Email</a></div>
         </div>
+        <div className="hero-visual">
+          <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
+          <div className="profile-card"><img src="/photo.jpeg" alt="Guru Maheswar Reddy" /><div className="profile-caption"><span>GURU MAHESWAR REDDY</span><span>INDIA · SOFTWARE & SYSTEMS</span></div></div>
+          <div className="hero-float float-stack"><span className="float-icon"><Code2 size={17} /></span><span><b>Full stack</b><small>React · Node · TypeScript</small></span></div>
+          <div className="hero-float float-deploy"><span className="float-icon"><Rocket size={17} /></span><span><b>Production ready</b><small>Build · Ship · Support</small></span></div>
+          <span className="visual-index">01 / 05 — ENGINEERING</span>
+        </div>
+        <div className="hero-bottom"><span>PRODUCT THINKING. OPERATIONAL DETAIL.</span><span>SCROLL TO EXPLORE <ChevronRight size={14} className="rotate-down" /></span></div>
+      </section>
 
-        {isMobileMenuOpen && (
-          <div className="lg:hidden bg-black border-b border-neutral-800 absolute w-full left-0 top-16 shadow-2xl">
-            <div className="px-3 py-3 space-y-1 flex flex-col">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollTo(item.id)}
-                  className={`text-left px-3 py-3 text-sm font-medium border-l-2 transition-colors ${
-                    activeSection === item.id
-                      ? 'border-emerald-500 text-white bg-white/5'
-                      : 'border-transparent text-neutral-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </nav>
+      <section className="proof-strip" aria-label="Professional focus"><div className="proof-inner"><div><strong>200<span>+</span></strong><span>production deployments<br />contributed to at team scale</span></div><div><strong>Full</strong><span>stack delivery across<br />frontend, API and data</span></div><div><strong>Live</strong><span>systems supported through<br />release and troubleshooting</span></div><div className="proof-note"><ShieldCheck size={19} /><span>Hands-on delivery with care for<br />stability, security and continuity</span></div></div></section>
 
-      <main className="relative z-10 pt-16">
-        {/* Hero */}
-        <section id="home" className="min-h-[88vh] flex items-center border-b border-neutral-900 py-14 lg:py-20">
-          <Hero onNavigate={scrollTo} />
-        </section>
+      <section id="about" className="content-section section-wrap">
+        <div className="section-heading"><p className="eyebrow">01 — HOW I WORK</p><h2>Engineering that<br /><span className="accent">holds up in production.</span></h2></div>
+        <div className="about-layout"><div className="about-lede"><p>I work across the full product path: translating requirements into responsive interfaces, connecting application logic to data and services, then helping the release run reliably in production.</p><p>At The Website Makers, my responsibilities span business applications and production operations. Earlier, at Arshith Fresh India Pvt. Ltd., I worked on Shopify and e-commerce development.</p><div className="about-signature"><span className="signature-line" /> <span>Practical delivery, clear ownership, steady follow-through.</span></div></div><div className="capability-list">
+          {[[Code2, 'Application development', 'React, TypeScript, Node.js, Express and REST integrations.'], [Database, 'Data & business systems', 'MySQL, database configuration, ERP, CRM and LMS workflows.'], [Server, 'Production operations', 'Deployments, environment configuration, domains, DNS, SSL and incident troubleshooting.'], [Zap, 'Integrations & delivery', 'Payments, shipping, SMTP, CI/CD, release updates, rollbacks and migrations.']].map(([Icon, title, desc]) => { const I = Icon as typeof Code2; return <article className="capability" key={title as string}><I size={19} /><div><h3>{title as string}</h3><p>{desc as string}</p></div><ArrowUpRight size={16} className="cap-arrow" /></article>; })}
+        </div></div>
+      </section>
 
-        {/* About */}
-        <section id="about" className="py-16 lg:py-20 border-b border-neutral-900 bg-neutral-950/30">
-          <About />
-        </section>
+      <section id="experience" className="content-section experience-section"><div className="section-wrap"><div className="section-heading split-heading"><div><p className="eyebrow">02 — EXPERIENCE</p><h2>Built through<br /><span className="accent">real responsibility.</span></h2></div><p className="heading-aside">A clear record of roles, scope, and the work I’ve contributed to across development and production.</p></div><div className="timeline">{EXPERIENCE.map((job, i) => <article className="timeline-item" key={job.company}><div className="timeline-rail"><span className="timeline-dot">0{i + 1}</span></div><div className="timeline-main"><div className="job-top"><div><p className="job-period">{job.period}</p><h3>{job.role}</h3><p className="company">{job.company}</p></div><span className="job-badge">{i === 0 ? 'CURRENT ROLE' : 'PREVIOUS ROLE'}</span></div><p className="job-summary">{job.summary}</p>{i === 0 ? <><div className="responsibility-grid">{['Develop responsive React and TypeScript interfaces', 'Build Node.js and Express APIs; integrate MySQL data', 'Manage production deployments and hosting environments', 'Configure CI/CD, variables, domains, DNS and SSL', 'Troubleshoot build, runtime, database and release issues', 'Support updates, rollbacks, migrations, SMTP and email'].map(x => <p key={x}><Check size={15} />{x}</p>)}</div><div className="team-proof"><span className="team-number">200+</span><div><strong>Production websites & applications</strong><p>Contributed to the team’s deployment and operations programme on Hostinger; this is a company-wide figure, not an individual project count.</p></div></div></> : <div className="responsibility-grid">{['Shopify store development and configuration', 'Liquid theme and custom section work', 'Responsive storefront updates and UI improvements', 'Product, collection and third-party app support'].map(x => <p key={x}><Check size={15} />{x}</p>)}</div>}<div className="tag-row">{job.stack.map(x => <span key={x}>{x}</span>)}</div></div></article>)}</div></div></section>
 
-        {/* Experience */}
-        <section id="experience" className="py-16 lg:py-20 border-b border-neutral-900">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <RevealOnScroll>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight flex items-center gap-3">
-                <Briefcase className="w-7 h-7 text-emerald-500" />
-                Professional Experience
-              </h2>
-              <p className="text-neutral-500 mt-2 max-w-2xl">
-                Full-stack development, ERP and business applications, Shopify
-                e-commerce and production deployments — April 2025 to the present.
-              </p>
-            </RevealOnScroll>
+      <section className="workflow-section"><div className="section-wrap"><div className="section-heading split-heading"><div><p className="eyebrow">03 — DELIVERY</p><h2>From first commit<br /><span className="accent">to stable release.</span></h2></div><p className="heading-aside">A production workflow built around visibility, careful configuration, and support after launch.</p></div><div className="workflow"><div className="workflow-line" />{[[GitBranch,'01','Source','Manage repositories and keep changes reviewable.'],[Code2,'02','Build','Check app behavior, dependencies and environment needs.'],[MonitorCog,'03','Configure','Set runtime, database, secrets, domains and integrations.'],[Rocket,'04','Deploy','Ship through CI/CD or the hosting platform and verify service health.'],[ShieldCheck,'05','Maintain','Monitor, troubleshoot, update, roll back or migrate when needed.']].map(([Icon, num, title, desc])=>{const I=Icon as typeof Code2;return <article className="workflow-step" key={num as string}><span className="workflow-icon"><I size={19}/></span><span className="workflow-num">{num as string}</span><h3>{title as string}</h3><p>{desc as string}</p></article>})}</div><p className="workflow-caption"><span className="status-dot" /> Release discipline for real users and live systems.</p></div></section>
 
-            <div className="relative border-l border-neutral-800 ml-2 mt-12 space-y-12">
-              {EXPERIENCE.map((job, index) => (
-                <RevealOnScroll key={job.company} delay={index * 120}>
-                  <article className="pl-8 relative group">
-                    <div className="absolute -left-[7px] top-1.5 w-3.5 h-3.5 bg-black border-2 border-neutral-600 group-hover:border-emerald-500 transition-colors" />
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                      <div>
-                        <h3 className="text-xl font-bold text-white">{job.role}</h3>
-                        <p className="text-emerald-500 font-medium mt-0.5">{job.company}</p>
-                      </div>
-                      <span className="text-xs font-mono text-neutral-300 border border-neutral-800 bg-neutral-950 px-2.5 py-1.5 shrink-0">
-                        {job.period}
-                      </span>
-                    </div>
+      <section id="projects" className="content-section section-wrap"><div className="section-heading split-heading"><div><p className="eyebrow">04 — SELECTED CONTRIBUTIONS</p><h2>Useful work.<br /><span className="accent">Clear contributions.</span></h2></div><p className="heading-aside">Selected production work, described by my technical contribution and project context.</p></div><div className="project-grid">{PROJECTS.map((project, i) => <article className={`project-card project-${i + 1}`} key={project.name}><div className="project-card-top"><span className="project-number">0{i + 1} / CASE STUDY</span><span className="project-glyph">{i === 0 ? <Mail /> : i === 1 ? <Zap /> : <Database />}</span></div><p className="project-type">{project.type}</p><h3>{project.name}</h3><p className="project-desc">{project.description}</p><div className="project-contribution"><span>MY CONTRIBUTION</span><p>{project.contribution}</p></div><div className="tag-row">{project.stack.map(x => <span key={x}>{x}</span>)}</div></article>)}</div></section>
 
-                    {job.summary && (
-                      <p className="text-neutral-300 leading-relaxed mt-3 text-sm md:text-[15px] max-w-3xl">
-                        {job.summary}
-                      </p>
-                    )}
+      <section id="skills" className="content-section skills-section"><div className="section-wrap"><div className="section-heading split-heading"><div><p className="eyebrow">05 — TOOLKIT</p><h2>Comfortable across<br /><span className="accent">the stack.</span></h2></div><p className="heading-aside">Tools and technologies used across application development, business systems, and production environments.</p></div><div className="skills-grid">{TECH_STACK.map((group, i) => {const I=IconMap[i] ?? Code2;return <article className="skill-card" key={group.category}><div className="skill-title"><span><I size={18}/></span><h3>{group.category}</h3></div><div className="tag-row">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div></article>})}</div><div className="integration-line"><Globe2 size={18}/><p><strong>Production integrations:</strong> Razorpay · Cashfree · Shiprocket · SMTP & transactional email · REST APIs</p></div></div></section>
 
-                    {job.highlight && (
-                      <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 border border-emerald-500/40 bg-emerald-500/5 px-5 py-4 max-w-3xl">
-                        <span className="text-4xl md:text-5xl font-bold text-emerald-400 leading-none shrink-0">
-                          {job.highlight.value}
-                        </span>
-                        <span>
-                          <span className="block text-white font-semibold text-sm md:text-base">
-                            {job.highlight.label}
-                          </span>
-                          <span className="block text-neutral-500 text-xs mt-1 leading-relaxed">
-                            {job.highlight.note}
-                          </span>
-                        </span>
-                      </div>
-                    )}
+      <section className="content-section education-section section-wrap"><div className="section-heading"><p className="eyebrow">ALWAYS LEARNING</p><h2>Foundations that<br /><span className="accent">keep growing.</span></h2></div><div className="education-grid">{EDUCATION.map(item=><article className="education-card" key={item.institution}><p className="job-period">{item.period}</p><h3>{item.degree}</h3><p className="company">{item.institution}</p><p className="education-grade">{item.grade}</p></article>)}</div></section>
 
-                    {job.groups ? (
-                      <div className="mt-6 space-y-6 max-w-4xl">
-                        {job.groups.map((group) => (
-                          <div key={group.title}>
-                            <h4 className="text-white font-semibold text-sm md:text-[15px] flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 bg-emerald-500 shrink-0" />
-                              {group.title}
-                            </h4>
-                            <ul className="list-disc ml-6 mt-2 space-y-1.5 marker:text-neutral-600 md:columns-2 md:gap-10">
-                              {group.items.map((item, i) => (
-                                <li key={i} className="text-neutral-400 leading-relaxed text-sm break-inside-avoid">
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <ul className="list-disc ml-5 space-y-1.5 mt-4 marker:text-neutral-600">
-                        {job.description.map((desc, i) => (
-                          <li key={i} className="text-neutral-400 leading-relaxed text-sm md:text-[15px]">
-                            {desc}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <div className="flex flex-wrap gap-2 mt-5">
-                      {job.stack.map((tech) => (
-                        <span key={tech} className="text-[11px] font-mono border border-neutral-800 bg-neutral-950 px-2 py-1 text-neutral-400">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                </RevealOnScroll>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Technical Expertise */}
-        <section id="expertise" className="py-16 lg:py-20 border-b border-neutral-900">
-          <Expertise />
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="py-16 lg:py-20 border-b border-neutral-900 bg-neutral-950/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <RevealOnScroll>
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight flex items-center gap-3">
-                <Code2 className="w-7 h-7 text-emerald-500" />
-                Technical Skills
-              </h2>
-              <p className="text-neutral-500 mt-2 max-w-2xl">
-                Technologies I use in professional client work — e-commerce stores,
-                WordPress websites, custom web applications and deployment.
-              </p>
-            </RevealOnScroll>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-              {TECH_STACK.map((stack, idx) => {
-                const Icon = skillIcons[idx] ?? Code2;
-                return (
-                  <RevealOnScroll key={stack.category} delay={idx * 80} className="h-full">
-                    <div className="h-full border border-neutral-800 bg-black/60 p-6 hover:border-emerald-500/40 transition-colors">
-                      <div className="flex items-center gap-3 mb-4">
-                        <Icon className="w-5 h-5 text-emerald-500 shrink-0" />
-                        <h3 className="text-white font-semibold">{stack.category}</h3>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {stack.skills.map((skill) => (
-                          <span key={skill} className="text-xs text-neutral-300 bg-neutral-900 px-2.5 py-1.5 border border-neutral-800 font-mono">
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </RevealOnScroll>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section id="services" className="py-16 lg:py-20 border-b border-neutral-900 bg-neutral-950/30">
-          <Services />
-        </section>
-
-        {/* Education */}
-        <section id="education" className="py-16 lg:py-20 border-b border-neutral-900">
-          <RevealOnScroll>
-            <Education />
-          </RevealOnScroll>
-        </section>
-
-        {/* Publications */}
-        <section id="publications" className="py-16 lg:py-20 border-b border-neutral-900 bg-neutral-950/30">
-          <RevealOnScroll>
-            <Publications />
-          </RevealOnScroll>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="py-16 lg:py-20 border-b border-neutral-900">
-          <Contact />
-        </section>
-
-        {/* Footer */}
-        <footer className="py-10 bg-black">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-            <div>
-              <p className="font-bold text-white">Guru Maheswar Reddy</p>
-              <p className="text-xs text-neutral-500 font-mono mt-1">
-                Full Stack Developer · Web Application Developer · Shopify Developer · DevOps &amp; Deployment
-              </p>
-              <p className="text-xs text-neutral-600 mt-1">
-                © {new Date().getFullYear()} Guru Maheswar Reddy. Built with React, Vite and Tailwind CSS.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-6">
-              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
-                 className="text-neutral-500 hover:text-white transition-colors">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
-                 className="text-neutral-500 hover:text-white transition-colors">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href={`mailto:${SOCIAL_LINKS.email}`} aria-label="Send email"
-                 className="text-neutral-500 hover:text-white transition-colors">
-                <Mail className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-        </footer>
-      </main>
-    </div>
-  );
-};
-
-export default App;
+      <section id="contact" className="contact-section"><div className="section-wrap contact-wrap"><div><p className="eyebrow">NEXT — LET’S CONNECT</p><h2>Have a production<br />problem to solve?</h2><p className="contact-lede">I’m interested in teams building useful products and dependable systems. Tell me what you’re working on.</p><a className="button button-primary" href={`mailto:${SOCIAL_LINKS.email}`}>Start a conversation <ArrowUpRight size={17}/></a></div><div className="contact-card"><div className="contact-top"><span>DIRECT CONTACT</span><span className="status-dot" /></div><a href={`mailto:${SOCIAL_LINKS.email}`}><Mail size={19}/><span><small>EMAIL</small><strong>{SOCIAL_LINKS.email}</strong></span><ArrowUpRight size={16}/></a><a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer"><Linkedin size={19}/><span><small>LINKEDIN</small><strong>Connect professionally</strong></span><ArrowUpRight size={16}/></a><a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer"><Github size={19}/><span><small>GITHUB</small><strong>Explore my repositories</strong></span><ArrowUpRight size={16}/></a></div></div></section>
+    </main>
+    <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">GR</span><span><strong>Guru Maheswar Reddy</strong><small>FULL STACK · PRODUCTION ENGINEERING</small></span></a><p>© {new Date().getFullYear()} Guru Maheswar Reddy · Built with care for the web.</p><a className="back-top" href="#home">Back to top ↑</a></footer>
+  </div>;
+}

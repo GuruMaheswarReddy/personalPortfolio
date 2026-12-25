@@ -1,287 +1,64 @@
-
-import { Job, TechCategory, EducationItem, Publication, Service, ExpertiseArea } from './types';
+import { EducationItem, Job, TechCategory } from './types';
 
 export const SOCIAL_LINKS = {
-  github: "https://github.com/GuruMaheswarReddy",
-  linkedin: "https://www.linkedin.com/in/endla-guru-maheswar-reddy-30a374320/",
-  email: "gurumahesh478@gmail.com"
+  github: 'https://github.com/GuruMaheswarReddy',
+  linkedin: 'https://www.linkedin.com/in/endla-guru-maheswar-reddy-30a374320/',
+  email: 'gurumahesh478@gmail.com',
 };
 
 export const TECH_STACK: TechCategory[] = [
-  {
-    category: "Frontend",
-    skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "React.js",
-      "TypeScript",
-      "Next.js"
-    ]
-  },
-  {
-    category: "Backend",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "REST APIs"
-    ]
-  },
-  {
-    category: "Database",
-    skills: [
-      "MySQL",
-      "MariaDB"
-    ]
-  },
-  {
-    category: "E-commerce & CMS",
-    skills: [
-      "Shopify",
-      "Liquid",
-      "WordPress"
-    ]
-  },
-  {
-    category: "Infrastructure & Deployment",
-    skills: [
-      "Hostinger",
-      "Coolify",
-      "Ubuntu Linux",
-      "VPS",
-      "Vercel",
-      "Cloudflare",
-      "Git",
-      "GitHub"
-    ]
-  }
-];
-
-export const EXPERTISE: ExpertiseArea[] = [
-  {
-    title: 'Full-Stack Web Development',
-    description: 'Responsive business websites and web applications with React frontends, Node.js/Express backends, REST APIs and MySQL/MariaDB databases.',
-    skills: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'MySQL', 'MariaDB']
-  },
-  {
-    title: 'ERP & Business Applications',
-    description: 'Customized ERP, CRM, Payroll and LMS solutions — including School ERP platforms — with database-driven functionality and API integrations.',
-    skills: ['School ERP', 'CRM', 'Payroll Systems', 'LMS', 'API Integrations']
-  },
-  {
-    title: 'Production Deployment & Server Management',
-    description: 'VPS and cloud infrastructure on Hostinger, Coolify and Vercel — Ubuntu Linux servers, domains, DNS, SSL certificates and Cloudflare, with monitoring and troubleshooting.',
-    skills: ['VPS', 'Ubuntu Linux', 'Coolify', 'Hostinger', 'Vercel', 'Cloudflare']
-  },
-  {
-    title: 'Shopify & E-Commerce Development',
-    description: 'Shopify store development, Liquid theme customization and custom sections, with payment gateway, shipping and third-party app integrations.',
-    skills: ['Shopify', 'Liquid', 'Theme Customization', 'Custom Sections', 'WordPress']
-  }
-];
-
-export const ABOUT = {
-  intro: "I am a Full Stack Developer with 1.5+ years of professional experience in building web applications, developing e-commerce platforms, deploying production websites and managing server infrastructure. My experience includes developing ERP, CRM, Payroll and LMS applications, working with modern JavaScript technologies, managing databases, integrating REST APIs and handling VPS and cloud deployments. I have also been involved in 200+ production website and application deployments at The Website Makers.",
-  intro2: "At The Website Makers, I specialise in full-stack web application development — React frontends and Node.js/Express backends with MySQL and MariaDB — building ERP, CRM, Payroll and LMS business applications, and managing production infrastructure on VPS and cloud hosting with Coolify, Hostinger and Vercel, including Ubuntu Linux servers, domains, DNS, SSL and Cloudflare. Before that, at Arshith Fresh India Pvt. Ltd., my work focused on Shopify and e-commerce development.",
-  bullets: [
-    { title: "Full-Stack Development", desc: "React frontends and Node.js/Express backends, REST APIs and MySQL/MariaDB databases for responsive business websites and web applications." },
-    { title: "ERP & Business Applications", desc: "Customized School ERP, CRM, Payroll and LMS platforms with database-driven functionality and API integrations." },
-    { title: "Production Deployment & DevOps", desc: "VPS and cloud infrastructure on Hostinger, Coolify and Vercel — domains, DNS, SSL, Cloudflare and server monitoring on Ubuntu Linux." }
-  ],
-  funFact: "I enjoy transforming business requirements into functional, production-ready digital solutions."
-};
-
-export const EDUCATION: EducationItem[] = [
-  {
-    institution: "Sree Dattha Institute of Engineering and Science",
-    degree: "B.Tech in Computer Science and Engineering",
-    period: "JUN 2022 - MAY 2025",
-    grade: "7.16 CGPA",
-    desc: "Built a strong foundation in computer science including programming, database management systems, and software development. Gained hands-on experience through academic projects and practical training in frontend and backend technologies.",
-    skills: [
-      "Java",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "SQL",
-      "Object-Oriented Programming",
-      "DBMS"
-    ]
-  },
-  {
-    institution: "Loyola Polytechnic (YSR College), Pulivendula, Cuddapah",
-    degree: "Diploma in Engineering",
-    period: "JUN 2019 - May 2022",
-    grade: "Completed",
-    desc: "Completed diploma education with a focus on engineering fundamentals, practical learning, and technical problem-solving.",
-    skills: [
-      "Engineering Fundamentals",
-      "Basic Programming",
-      "Mathematics",
-      "Technical Problem Solving"
-    ]
-  }
-];
-
-export const PUBLICATIONS: Publication[] = [
-  {
-    title: "Investigation of Machine Learning Algorithms in Detecting Chronic Kidney Disorder",
-    publisher: "SPRINGER",
-    date: "JUN 7, 2025",
-    description: "A non-trivial effort made in the direction of advancement in machine learning (ML) through the past decade has brought us much ahead in clinical and research settings. This research explores traditional ML algorithms for improving of diagnosis and prognosis of chronic kidney disease (CKD). We study decision trees, support vector machines, and Naive Bayes to arrive at an accurate, robust, and explainable model for predicting the progression of CKD. The comparative study invokes analysis of the proposed models in uncovering patterns, extracting vital components from the diverse patient information and medical imaging to generate accurate prognostic insights.",
-    link: "https://link.springer.com/chapter/10.1007/978-981-96-4241-0_11"
-  },
-  {
-    title: "AI Powered Resource Management System",
-    publisher: "IEEE",
-    date: "JAN 15, 2025",
-    description: "The ongoing problem of manual data entry in education has a novel answer in the form of the AI-Powered Resource Management System. Through the use of cutting-edge technologies and deep learning, it transforms the processing of invoices while lowering errors and streamlining operations. The Vosk speech recognition toolkit makes voice querying simple, increasing automation and accessibility. The system additionally incorporates liveness detection using OpenCV for authentication in order to guarantee robust security.",
-    link: "https://ieeexplore.ieee.org/document/10837375/references#references"
-  },
-  {
-    title: "Speech-enabled machine learning-based automated attendance monitoring system through face recognition",
-    publisher: "IEEE",
-    date: "SEP 30, 2023",
-    description: "Verification, and validation are important issues in computerized systems for security in almost every domain. Face recognition plays a huge role in authenticity. To make this attendance monitoring system more hassle-free, in this paper, we have proposed and implemented an automated speech-recognized attendance monitoring system primarily based on image processing, speech recognition, and the machine learning algorithm LBPH. Our proposed system has been tested robust and efficient in automating the monitoring task.",
-    link: "https://ieeexplore.ieee.org/document/10263205"
-  },
-  {
-    title: "Survey of Regression-Driven Stock-Market-Price-Predictors",
-    publisher: "International Journal of Scientific Research in Science, Engineering and Technology",
-    date: "JUN 17, 2022",
-    description: "The Stock market price prediction is a sophisticated task intrinsically involving the company’s earnings, the market competition, demand, and stability apart from the extrinsic parameters. Thus, multiple algorithms have been written to predict the non-linear and fluctuating Stock price sensitized by the market emotions. Different algorithms have different principles and varying degrees of accuracy.",
-    link: "https://ijsrset.com/IJSRSET22991540"
-  }
+  { category: 'Frontend', skills: ['React.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Next.js'] },
+  { category: 'Backend & APIs', skills: ['Node.js', 'Express.js', 'REST APIs'] },
+  { category: 'Data & Integrations', skills: ['MySQL', 'MariaDB', 'Razorpay', 'Cashfree', 'Shiprocket', 'SMTP'] },
+  { category: 'Applications', skills: ['ERP', 'CRM', 'LMS', 'Shopify', 'Liquid'] },
+  { category: 'Infrastructure & Delivery', skills: ['Hostinger', 'Ubuntu Linux', 'VPS', 'Vercel', 'Coolify', 'Cloudflare', 'GitHub', 'CI/CD', 'DNS', 'SSL'] },
 ];
 
 export const EXPERIENCE: Job[] = [
   {
-    role: 'Web Developer',
-    company: 'The Website Makers',
-    period: 'April 2026 – Present',
-    summary: 'Working as a Web Developer, specializing in full-stack web application development, production deployments, cloud infrastructure management and business application development.',
+    role: 'Web Developer', company: 'The Website Makers', period: 'April 2026 – Present',
+    summary: 'Develop and maintain web applications and business systems while contributing to production deployment and infrastructure operations.',
     description: [],
-    groups: [
-      {
-        title: 'Full-Stack Web Development',
-        items: [
-          'Developing and maintaining responsive business websites and web applications.',
-          'Building frontend interfaces using HTML, CSS, JavaScript and React.js.',
-          'Developing backend applications using Node.js and Express.js.',
-          'Building REST APIs and integrating third-party services.',
-          'Working with MySQL and MariaDB databases.',
-          'Developing and maintaining ERP, CRM, Payroll and LMS applications.'
-        ]
-      },
-      {
-        title: 'ERP & Business Application Development',
-        items: [
-          'Developing customized ERP and business management solutions.',
-          'Working on School ERP, Payroll systems, CRM and Learning Management Systems.',
-          'Implementing database-driven business functionality.',
-          'Developing API integrations and application workflows.',
-          'Troubleshooting and maintaining production applications.'
-        ]
-      },
-      {
-        title: 'Production Deployment',
-        items: [
-          'Deploying websites and applications across multiple hosting environments.',
-          'Configuring VPS and cloud infrastructure.',
-          'Managing production servers using Hostinger, Coolify and Ubuntu Linux.',
-          'Configuring domains, DNS records, SSL certificates and Cloudflare.',
-          'Managing GitHub repositories, CI/CD and deployment workflows.',
-          'Deploying applications using Vercel and Coolify.',
-          'Monitoring server resources and application performance.',
-          'Troubleshooting deployment failures, server errors and database connectivity issues.'
-        ]
-      },
-      {
-        title: 'E-commerce & Shopify Development',
-        items: [
-          'Developing Shopify e-commerce stores.',
-          'Shopify Liquid development and theme customization.',
-          'Building custom Shopify sections and storefront functionality.',
-          'Integrating payment gateways, shipping services and third-party applications.',
-          'Maintaining and optimizing e-commerce websites.'
-        ]
-      }
-    ],
-    highlight: {
-      value: '200+',
-      label: 'production website & application deployments at The Website Makers',
-      note: 'A company-wide deployment programme I contributed to managing — not an individual deployment count.'
-    },
-    stack: [
-      'React.js',
-      'Node.js',
-      'Express.js',
-      'MySQL',
-      'MariaDB',
-      'REST APIs',
-      'Shopify Liquid',
-      'WordPress',
-      'Hostinger',
-      'Coolify',
-      'Ubuntu Linux',
-      'Vercel',
-      'Cloudflare',
-      'VPS',
-      'GitHub'
-    ]
+    stack: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MySQL', 'REST APIs', 'Hostinger', 'GitHub'],
   },
   {
-    role: 'Software Developer',
-    company: 'Arshith Fresh India Pvt. Ltd.',
-    period: 'April 2025 – April 2026',
-    summary: 'My work at this company was primarily focused on Shopify and e-commerce development.',
-    description: [
-      'Shopify store development and configuration.',
-      'Shopify theme customization.',
-      'Shopify Liquid, HTML, CSS and JavaScript development.',
-      'Custom storefront section development.',
-      'Product and collection management.',
-      'Responsive e-commerce website development.',
-      'Shopify app and third-party integrations.',
-      'Storefront UI/UX improvements.',
-      'E-commerce website maintenance and troubleshooting.'
-    ],
-    stack: [
-      'Shopify',
-      'Liquid',
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'Responsive Design',
-      'Git'
-    ]
-  }
+    role: 'Software Developer', company: 'Arshith Fresh India Pvt. Ltd.', period: 'April 2025 – April 2026',
+    summary: 'Worked primarily on Shopify and e-commerce development, supporting responsive storefronts and ongoing store improvements.',
+    description: [],
+    stack: ['Shopify', 'Liquid', 'HTML5', 'CSS3', 'JavaScript', 'Git'],
+  },
 ];
 
-export const SERVICES: Service[] = [
+export const PROJECTS = [
   {
-    title: 'Full-Stack Web Development',
-    description: 'Responsive business websites and web applications with React.js frontends, Node.js and Express.js backends, REST APIs and MySQL/MariaDB databases.'
+    name: 'OnMyAssist', type: 'PRODUCTION WEBSITE · EMAIL DELIVERY',
+    description: 'Transactional communication needs dependable configuration and clear delivery behavior in production.',
+    contribution: 'Supported production deployment, SMTP setup, and automated transactional email configuration.',
+    stack: ['Production deployment', 'SMTP', 'Transactional email'],
   },
   {
-    title: 'ERP & Business Applications',
-    description: 'Customized ERP, CRM, Payroll and LMS solutions — including School ERP — with database-driven functionality, API integrations and application workflows.'
+    name: 'LearnVixa LMS', type: 'LEARNING PLATFORM · PAYMENTS',
+    description: 'A learning platform requiring connected authentication, payment, database, and recovery flows.',
+    contribution: 'Worked on Razorpay integration, authentication and password recovery, database configuration, and production deployment.',
+    stack: ['Razorpay', 'Authentication', 'MySQL', 'Deployment'],
   },
   {
-    title: 'Production Deployment & Server Management',
-    description: 'VPS and cloud infrastructure management on Hostinger, Coolify and Vercel — Ubuntu Linux servers, domains, DNS, SSL certificates and Cloudflare configuration, with monitoring and troubleshooting.'
+    name: 'EduGlobal Innovations — School ERP', type: 'SCHOOL ERP · PRODUCTION SYSTEM',
+    description: 'A school management application with production environment and operational email requirements.',
+    contribution: 'Contributed to application deployment, database configuration, and SMTP integration.',
+    stack: ['School ERP', 'Database setup', 'SMTP', 'Deployment'],
   },
-  {
-    title: 'Shopify Development',
-    description: 'Shopify store development, Liquid theme customization, custom sections and storefront functionality, with payment gateway and shipping integrations.'
-  },
-  {
-    title: 'WordPress Development',
-    description: 'WordPress website development and customization, including theme customization and plugin integration for business websites.'
-  },
-  {
-    title: 'Maintenance & Troubleshooting',
-    description: 'Ongoing maintenance and optimisation of live websites and applications, including production troubleshooting across servers, databases and deployments.'
-  }
 ];
 
+export const EDUCATION: EducationItem[] = [
+  {
+    institution: 'Sree Dattha Institute of Engineering and Science',
+    degree: 'B.Tech in Computer Science and Engineering', period: 'JUN 2022 – MAY 2025', grade: '7.16 CGPA',
+    desc: 'Computer science foundations in programming, database management systems, and software development.',
+  },
+  {
+    institution: 'Loyola Polytechnic (YSR College), Pulivendula, Cuddapah',
+    degree: 'Diploma in Engineering', period: 'JUN 2019 – MAY 2022', grade: 'Completed',
+    desc: 'Engineering fundamentals, practical learning, and technical problem-solving.',
+  },
+];

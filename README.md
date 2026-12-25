@@ -1,37 +1,25 @@
-# Guru Maheswar Reddy — Personal Portfolio
+# Guru Maheswar Reddy — Portfolio
 
-Personal portfolio of **Guru Maheswar Reddy**, Web Developer | Shopify Developer,
-specialising in website and web application development.
+Personal portfolio for **Guru Maheswar Reddy**, Full Stack Developer and Production Deployment Engineer.
 
-Live site: https://personal-portfolio-theta-eosin-10.vercel.app/
+The site presents his experience, technical focus, production delivery workflow, and project contributions while retaining his published work history and contact links.
 
-## Experience shown
+## Stack
 
-- **Web Developer — The Website Makers** (April 2026 – Present)
-- **Software Developer — Arshith Fresh India Pvt. Ltd.** (April 2025 – April 2026)
-
-## Tech stack
-
-- React 19 + TypeScript + Vite
-- Tailwind CSS (CDN)
+- React 19 and TypeScript
+- Vite 6
 - Lucide icons
+- Responsive CSS with reduced-motion support
 
-## Run locally
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Production build:
-
-```bash
-npm run build
-npm run preview
-```
+Create a production build with `npm run build` and preview it with `npm run preview`.
 
 ## Deployment
 
-Connected to Vercel via this GitHub repository
-(`GuruMaheswarReddy/personalPortfolio`, branch `main`). Pushes to `main`
-trigger a production deployment automatically.
+The repository remains connected to Vercel on the `main` branch. A push to `main` starts the configured production deployment.
