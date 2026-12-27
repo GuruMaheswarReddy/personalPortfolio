@@ -58,6 +58,7 @@ export default function App() {
         </div>
         <div className="hero-visual">
           <div className="profile-card"><img src="/photo.jpeg" alt="Guru Maheswar Reddy" /><div className="profile-caption"><span>GURU MAHESWAR REDDY</span><span>INDIA · SOFTWARE & SYSTEMS</span></div></div>
+          <div className="stack-panel"><h2>Full-stack delivery</h2><div className="stack-steps"><div className="stack-step"><span className="stack-node" aria-hidden="true">01</span><div><strong>Interfaces</strong><small>React · TypeScript</small></div></div><div className="stack-step"><span className="stack-node" aria-hidden="true">02</span><div><strong>APIs</strong><small>Node.js · REST</small></div></div><div className="stack-step"><span className="stack-node" aria-hidden="true">03</span><div><strong>Data</strong><small>MySQL · integrations</small></div></div></div></div>
         </div>
         <div className="hero-bottom"><span>WEB APPLICATIONS · BUSINESS SYSTEMS · PRODUCTION</span><span>SCROLL TO EXPLORE <ChevronRight size={14} className="rotate-down" /></span></div>
       </section>
