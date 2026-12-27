@@ -8,10 +8,10 @@ export const SOCIAL_LINKS = {
 
 export const TECH_STACK: TechCategory[] = [
   { category: 'Frontend', skills: ['React.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Next.js'] },
-  { category: 'Backend & APIs', skills: ['Node.js', 'Express.js', 'REST APIs'] },
+  { category: 'Backend & APIs', skills: ['Node.js', 'Express.js', 'Java', 'REST APIs', 'Authentication', 'Authorization'] },
   { category: 'Data & Integrations', skills: ['MySQL', 'MariaDB', 'Razorpay', 'Cashfree', 'Shiprocket', 'SMTP'] },
-  { category: 'Applications', skills: ['ERP', 'CRM', 'LMS', 'Shopify', 'Liquid'] },
-  { category: 'Infrastructure & Delivery', skills: ['Hostinger', 'Ubuntu Linux', 'VPS', 'Vercel', 'Coolify', 'Cloudflare', 'GitHub', 'CI/CD', 'DNS', 'SSL'] },
+  { category: 'Applications', skills: ['ERP', 'CRM', 'LMS'] },
+  { category: 'Infrastructure & Delivery', skills: ['Hostinger', 'Ubuntu Linux', 'VPS', 'Coolify', 'Cloudflare', 'GitHub', 'CI/CD', 'DNS', 'SSL'] },
 ];
 
 export const EXPERIENCE: Job[] = [
