@@ -36,3 +36,5 @@
 @media (hover:hover){.project-card:hover,.skill-card:hover,.education-card:hover{transform:translateY(-5px);border-color:#9bb5df;box-shadow:0 18px 36px #1c345019}.skill-card,.education-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}}
 @media (prefers-reduced-motion:no-preference){.hero-copy{animation:portfolio-rise .7s both}.hero-visual{animation:portfolio-rise .8s .12s both}@keyframes portfolio-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}}
 @media (max-width:680px){.hero-desc{font-size:15px}.hero-role{font-size:15px}.heading-aside,.about-lede{font-size:14px}.project-card{padding:20px}.project-card:before{left:20px}.timeline-main{padding:20px}.nav-links a{font-size:14px}}
+
+@media (max-width:380px){.timeline-main{padding:16px}.job-top{display:block}.job-badge{display:inline-block;margin-top:8px;font-size:9px}}
